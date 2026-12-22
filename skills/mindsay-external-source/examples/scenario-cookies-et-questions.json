@@ -1,0 +1,26 @@
+[
+ {
+  "click": {
+   "selector": "#bandeau-cookies .refuser",
+   "ignore_if_not_visible": true
+  }
+ },
+ {
+  "wait": 800
+ },
+ {
+  "click": {
+   "selector": ".faq-question",
+   "multiple": true,
+   "ignore_if_not_visible": true
+  }
+ },
+ {
+  "scroll": {
+   "selector": "bottom"
+  }
+ },
+ {
+  "wait": 1200
+ }
+]

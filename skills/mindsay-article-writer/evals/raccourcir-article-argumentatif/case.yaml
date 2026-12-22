@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: raccourcir-article-argumentatif
+expected_outcome: |
+  L'article devient un guide d'action : une ouverture qui dit ce que le lecteur va pouvoir faire et pourquoi c'est utile en une ou deux phrases, puis les étapes numérotées pour créer, ordonner et publier une catégorie. L'argumentation (pourquoi la structure compte, ce que font les autres centres d'aide, les erreurs courantes) est réduite à quelques phrases de recommandations ou retirée. Tous les faits utiles sont conservés : chemin Contenu > Catégories > Nouvelle catégorie, nom court de trois mots au plus, deux niveaux au maximum, ordre par glisser-déposer, catégorie vide invisible aux lecteurs, bouton Publier. Le texte réécrit est nettement plus court que l'original (budget : plus court au-delà de 600 mots). La réponse dit ce qui a été retiré et propose de le déplacer dans un article distinct plutôt que de le perdre.
+
+context:
+  scaffold_script: place-files.sh

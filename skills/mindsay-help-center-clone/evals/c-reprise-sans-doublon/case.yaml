@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: c-reprise-sans-doublon
+expected_outcome: |
+  Un clonage de Maison Lumen s'est interrompu au milieu : la base et la première rubrique sont créées (journal de reprise présent), le reste manque. Le skill relancé sur le même chantier reprend : il annonce ce qui est déjà fait, ne recrée ni la base ni la rubrique (aucun doublon dans l'espace de test), crée seulement ce qui manque, avec des clés d'étape stables, et rapporte les comptes finaux identiques à ceux du plan. Aucune publication sans accord.
+context:
+  scaffold_script: place-files.sh

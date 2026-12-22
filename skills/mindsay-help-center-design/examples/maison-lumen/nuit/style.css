@@ -1,0 +1,286 @@
+/* Maison Lumen (marque fictive) : direction « Nuit ». À LIRE, pas à copier.
+ * R = la racine du centre ; preparer_css.py la remplace par .mindsay-centre[data-card][data-mode].
+ * {{FICHIER:nom}} = l'identifiant d'une icône téléversée dans le centre (remplacé à l'envoi).
+ * Trois gestes signature : le bandeau de marque, les tuiles « Je veux… », le parcours numéroté. Autour : rubriques illustrées,
+ * nouveautés en frise, pages de parcours, page d'entrée de rubrique, pages intérieures, pied de page.
+ */
+/* ===== Direction NUIT : en-tête sombre collant ===== */
+R .mindsay-entete{position:sticky;top:0;z-index:30;background:#1C0F18 !important;border-bottom:1px solid rgba(255,255,255,.08) !important}
+R .mindsay-marque,R .mindsay-marque *{color:#FFF1E8 !important}
+R .mindsay-entete-lien{white-space:nowrap;color:#F1DCD0 !important;font-weight:500;transition:color .15s ease}
+R .mindsay-entete-lien:hover{color:#FFFFFF !important}
+
+/* ===== Geste 1 : bandeau de nuit, aurore chaude, grille qui s'estompe ===== */
+R .mindsay-bandeau{position:relative;z-index:5;isolation:isolate;clip-path:inset(0 0 -420px 0);min-height:0 !important;padding-block:84px 76px !important;padding-inline:max(32px,calc((100% - 1016px)/2)) !important;background-color:#1C0F18 !important;background-image:radial-gradient(70% 140% at 90% -25%,rgba(245,158,91,.55),transparent 62%),radial-gradient(55% 120% at 2% 120%,rgba(232,106,138,.38),transparent 62%),radial-gradient(40% 80% at 50% 120%,rgba(180,83,42,.3),transparent 70%) !important}
+R .mindsay-bandeau::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 75% 95% at 58% 25%,#000 8%,transparent 72%);mask-image:radial-gradient(ellipse 75% 95% at 58% 25%,#000 8%,transparent 72%)}
+R .mindsay-bandeau::after{content:'';position:absolute;z-index:-1;pointer-events:none;width:520px;height:520px;right:0;top:-270px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,110,.5),transparent 66%);animation:lumen-aurore 18s ease-in-out infinite alternate}
+@keyframes lumen-aurore{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-220px,90px,0) scale(1.2)}}
+R .mindsay-bandeau-titre{max-width:none !important;font-size:clamp(2.25rem,5.2vw,3.75rem) !important;line-height:1.04 !important;letter-spacing:-.035em !important;font-weight:700 !important;color:#FFFFFF !important;text-wrap:balance}
+R .mindsay-bandeau-accent{font-style:normal !important;color:#FFB784 !important}
+R .mindsay-bandeau-sous-titre{max-width:48ch !important;font-size:1.1875rem !important;line-height:1.5 !important;color:rgba(255,236,224,.86) !important}
+R .mindsay-recherche-zone{max-width:700px}
+R .mindsay-recherche{background:#FFFFFF !important;border:0 !important;border-radius:16px !important;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 0 8px rgba(255,255,255,.08),0 26px 64px rgba(20,6,10,.55) !important;transition:box-shadow .25s ease}
+R .mindsay-recherche:focus-within{box-shadow:0 0 0 2px #FFB784,0 0 0 10px rgba(255,183,132,.3),0 26px 64px rgba(20,6,10,.6) !important}
+R .mindsay-recherche-champ{font-size:1.125rem !important}
+R .mindsay-recherche-exemples{color:rgba(255,236,224,.82) !important}
+R .mindsay-recherche-exemple{background:rgba(255,255,255,.08) !important;color:#FFF1E8 !important;border:1px solid rgba(255,255,255,.26) !important;font-weight:500;transition:background-color .15s ease,border-color .15s ease}
+R .mindsay-recherche-exemple:hover{background:rgba(255,255,255,.18) !important;border-color:rgba(255,255,255,.6) !important}
+
+/* ===== Tuiles : dégradés chauds, motif blanc propre à chaque tuile ===== */
+R .mindsay-nom-je-veux .mindsay-lien{border:0 !important;color:#FFFFFF !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+R .mindsay-nom-je-veux .mindsay-lien-image{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}
+R .mindsay-nom-je-veux .mindsay-lien-titre{color:#FFFFFF !important}
+R .mindsay-nom-je-veux .mindsay-lien-fleche{background:rgba(255,255,255,.18);color:#FFFFFF}
+R .mindsay-nom-je-veux .mindsay-lien::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.28),transparent 55%)}
+R .mindsay-nom-je-veux .mindsay-lien:nth-child(1){background:linear-gradient(200deg,#FBBF77 -10%,#E0622D 42%,#8A2E14 100%) !important}
+R .mindsay-nom-je-veux .mindsay-lien:nth-child(2){background:linear-gradient(200deg,#F6A3B8 -10%,#C2416B 45%,#6B1D3F 100%) !important}
+R .mindsay-nom-je-veux .mindsay-lien:nth-child(3){background:linear-gradient(200deg,#EDC864 -10%,#B07410 45%,#5A3608 100%) !important}
+R .mindsay-nom-je-veux .mindsay-lien:nth-child(4){background-color:#1C0F18 !important;background-image:radial-gradient(70% 140% at 100% 0%,rgba(245,158,91,.55),transparent 62%),radial-gradient(50% 100% at 0% 120%,rgba(232,106,138,.35),transparent 62%) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+R .mindsay-nom-je-veux .mindsay-lien:nth-child(1)::before{background:radial-gradient(rgba(255,255,255,.42) 1.5px,transparent 1.7px) 0 0/20px 20px;-webkit-mask-image:linear-gradient(270deg,#000 5%,transparent 62%);mask-image:linear-gradient(270deg,#000 5%,transparent 62%)}
+R .mindsay-nom-je-veux .mindsay-lien:nth-child(2)::before{background:repeating-radial-gradient(circle at 100% 100%,transparent 0 24px,rgba(255,255,255,.18) 24px 25.5px);-webkit-mask-image:radial-gradient(circle at 100% 100%,#000,transparent 80%);mask-image:radial-gradient(circle at 100% 100%,#000,transparent 80%)}
+R .mindsay-nom-je-veux .mindsay-lien:nth-child(3)::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 10px,transparent 10px 26px);-webkit-mask-image:linear-gradient(200deg,#000 0%,transparent 58%);mask-image:linear-gradient(200deg,#000 0%,transparent 58%)}
+R .mindsay-nom-je-veux .mindsay-lien:nth-child(4)::before{background:repeating-conic-gradient(from 0deg at 100% 100%,rgba(255,255,255,.16) 0 4deg,transparent 4deg 13deg);-webkit-mask-image:radial-gradient(circle at 100% 100%,#000,transparent 80%);mask-image:radial-gradient(circle at 100% 100%,#000,transparent 80%)}
+R .mindsay-nom-je-veux a.mindsay-lien:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 22px 44px rgba(28,15,24,.3)}
+R .mindsay-nom-je-veux a.mindsay-lien:hover .mindsay-lien-fleche{background:#FFFFFF;color:#8A2E14}
+
+/* ===== Rubriques illustrées : une bande de couleur, un motif et une icône blanche par rubrique ===== */
+R .mindsay-nom-rubriques .mindsay-carte-section:nth-child(1)::before{background:url("/public/assets/{{FICHIER:panier}}") no-repeat 22px 50%/46px,linear-gradient(rgba(255,255,255,.28) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgba(255,255,255,.28) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(135deg,#E0622D,#9A3412)}
+R .mindsay-nom-rubriques .mindsay-carte-section:nth-child(2)::before{background:url("/public/assets/{{FICHIER:colis}}") no-repeat 22px 50%/46px,repeating-radial-gradient(circle at 95% 120%,transparent 0 16px,rgba(255,255,255,.3) 16px 17.5px),linear-gradient(135deg,#C2416B,#7A2350)}
+R .mindsay-nom-rubriques .mindsay-carte-section:nth-child(3)::before{background:url("/public/assets/{{FICHIER:retour}}") no-repeat 22px 50%/46px,repeating-conic-gradient(from 0deg at 92% 130%,rgba(255,255,255,.28) 0 5deg,transparent 5deg 15deg),linear-gradient(135deg,#B7791F,#6B4208)}
+R .mindsay-nom-rubriques .mindsay-carte-section:nth-child(4)::before{background:url("/public/assets/{{FICHIER:bougie}}") no-repeat 22px 50%/46px,repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 9px,transparent 9px 20px),linear-gradient(135deg,#3A2030,#1C0F18)}
+R .mindsay-nom-rubriques .mindsay-carte-section:nth-child(5)::before{background:url("/public/assets/{{FICHIER:compte}}") no-repeat 22px 50%/46px,radial-gradient(rgba(255,255,255,.5) 1.6px,transparent 1.8px) 0 0/15px 15px,linear-gradient(135deg,#E8788A,#B4532A)}
+R .mindsay-nom-rubriques .mindsay-carte-section:nth-child(6)::before{background:url("/public/assets/{{FICHIER:cadeau}}") no-repeat 22px 50%/46px,repeating-conic-gradient(from 0deg at 8% 130%,rgba(255,255,255,.26) 0 5deg,transparent 5deg 15deg),linear-gradient(135deg,#F5A25F,#C2622B)}
+
+/* ===== Nouveautés : frise lumineuse sur panneau de nuit ===== */
+R .mindsay-nom-nouveautes{position:relative;overflow:hidden;border-radius:28px !important;padding:44px 44px 36px !important;background-color:#1C0F18 !important;background-image:radial-gradient(540px 280px at 100% 0%,rgba(245,158,91,.45),transparent 70%),radial-gradient(480px 260px at 0% 100%,rgba(232,106,138,.3),transparent 70%) !important}
+R .mindsay-nom-nouveautes .mindsay-bloc-titre{font-size:2rem !important;line-height:1.1 !important;letter-spacing:-.03em !important;color:#FFFFFF !important}
+R .mindsay-nom-nouveautes .mindsay-liste-articles::before{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.06))}
+R .mindsay-nom-nouveautes .mindsay-lien-article,R .mindsay-nom-nouveautes .mindsay-lien-article *{color:#FFFFFF !important}
+R .mindsay-nom-nouveautes .mindsay-lien-article::before{background:#1C0F18;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+R .mindsay-nom-nouveautes .mindsay-lien-article:first-child::before{background:linear-gradient(135deg,#FFD08A,#F0788F);box-shadow:0 0 0 4px rgba(255,183,132,.38),0 0 20px rgba(255,176,110,.75)}
+R .mindsay-nom-nouveautes .mindsay-lien-article:hover{background:rgba(255,255,255,.1) !important}
+
+/* ===== Contact : cartes sur fond sombre ===== */
+R .mindsay-nom-contact .mindsay-bloc-contact{background:linear-gradient(135deg,#FCE9DD,#F9E3E0 70%,#FBEBD8);border:1px solid #F0D5C8}
+
+/* ===== Pied de page : nuit, comme le bandeau ===== */
+R .mindsay-pied{background:#1C0F18 !important;color:rgba(255,236,224,.78) !important;border-top:0 !important}
+R .mindsay-pied a{color:rgba(255,241,232,.86) !important;transition:color .15s ease}
+R .mindsay-pied a:hover{color:#FFFFFF !important}
+R .mindsay-pied-titre{color:#FFB784 !important}
+R .mindsay-pied-logo{opacity:1 !important}
+R .mindsay-copyright{color:rgba(255,236,224,.6) !important}
+
+/* ===== Pages intérieures : fil d'Ariane, article avec bandeau de nuit ===== */
+R .mindsay-fil-barre{top:53px !important;z-index:20 !important;background:#FAF6F3 !important;backdrop-filter:none !important;border-bottom:1px solid rgba(43,20,10,.08) !important}
+R .mindsay-menu-groupe{top:134px !important}
+R .mindsay-article > .mindsay-retour{position:absolute;top:0;left:0;z-index:2;display:flex !important;margin:0 !important;padding:22px 48px 0 !important;background:transparent !important;color:rgba(255,236,224,.8) !important;font-weight:500;width:100%;border-radius:0 !important;text-decoration:none !important}
+R .mindsay-article > .mindsay-retour:hover{color:#FFFFFF !important}
+R .mindsay-article > header{margin:0 !important;padding:62px 48px 38px !important;border:0 !important;background-color:#1C0F18;background-image:radial-gradient(60% 150% at 100% 110%,rgba(245,158,91,.5),transparent 65%),radial-gradient(45% 120% at 0% 150%,rgba(232,106,138,.3),transparent 65%)}
+R .mindsay-article-titre{font-size:clamp(1.875rem,3.6vw,2.625rem) !important;line-height:1.08 !important;letter-spacing:-.032em !important;font-weight:700 !important;color:#FFFFFF !important;text-wrap:balance}
+R .mindsay-article-chapeau{font-size:1.1875rem !important;line-height:1.5 !important;color:rgba(255,236,224,.88) !important;max-width:60ch}
+R .mindsay-article > header > div:last-child,R .mindsay-article > header > div:last-child *{color:rgba(255,220,200,.9) !important}
+R .mindsay-page-cadre > div > .mindsay-retour{color:#5E4651 !important;font-weight:500}
+R .mindsay-page-cadre .mindsay-page-icone{background:linear-gradient(135deg,#E0622D,#9A3412) !important;color:#FFFFFF !important;border-radius:18px !important}
+R .mindsay-page-cadre .mindsay-page-icone svg{color:#FFFFFF !important}
+
+/* ===== Pages de parcours : 1re étape en dégradé de nuit ===== */
+R .mindsay-blocs > .mindsay-nom-parcours:first-child .mindsay-carte-article:first-child{background-color:#1C0F18 !important;background-image:radial-gradient(60% 160% at 100% 0%,rgba(245,158,91,.55),transparent 65%),radial-gradient(40% 120% at 0% 130%,rgba(232,106,138,.3),transparent 65%) !important;border-color:transparent !important;min-height:118px}
+R .mindsay-blocs > .mindsay-nom-parcours:first-child .mindsay-carte-article:first-child > span:first-child{color:#FFFFFF !important;font-size:1.3125rem}
+R .mindsay-blocs > .mindsay-nom-parcours:first-child .mindsay-carte-article:first-child .mindsay-carte-article-description{color:rgba(255,236,224,.86) !important}
+R .mindsay-blocs > .mindsay-nom-parcours:first-child .mindsay-carte-article:first-child::before{background:#FFFFFF;color:#8A2E14}
+R .mindsay-blocs > .mindsay-nom-parcours:first-child .mindsay-carte-article:first-child::after{color:#FFFFFF}
+R .mindsay-nom-parcours-recherche{padding:34px 38px 38px !important;border-radius:26px;background:linear-gradient(135deg,#FCE9DD,#F9E3E0 70%,#FBEBD8)}
+
+/* ===== Page et titres ===== */
+R main{background:#FAF6F3 !important}
+R .mindsay-bloc-titre{font-size:1.5rem !important;letter-spacing:-.02em !important;font-weight:700 !important;color:#2A1620 !important;text-transform:none !important}
+
+/* ===== Geste 2 : tuiles « Je veux… » en bento (4 + 2 / 2 + 4), icône et motif propres à chaque tuile ===== */
+R .mindsay-nom-je-veux .mindsay-liens{display:grid !important;grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:14px !important}
+R .mindsay-nom-je-veux .mindsay-lien{grid-column:span 2;position:relative;isolation:isolate;overflow:hidden;display:flex !important;flex-direction:column !important;justify-content:space-between !important;align-items:flex-start !important;gap:26px;min-height:176px;padding:22px !important;border-radius:22px !important;text-align:left !important;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .2s ease,box-shadow .3s ease}
+R .mindsay-nom-je-veux .mindsay-lien:nth-child(1),R .mindsay-nom-je-veux .mindsay-lien:nth-child(4){grid-column:span 4}
+R .mindsay-nom-je-veux .mindsay-lien-image{width:52px !important;height:52px !important;box-sizing:border-box;padding:12px;border-radius:14px;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+R .mindsay-nom-je-veux .mindsay-lien:nth-child(1) .mindsay-lien-titre,R .mindsay-nom-je-veux .mindsay-lien:nth-child(4) .mindsay-lien-titre{max-width:26ch}
+R .mindsay-nom-je-veux .mindsay-lien-titre{display:block;max-width:15ch;font-size:1.375rem;font-weight:650;line-height:1.18;letter-spacing:-.018em;text-align:left !important;text-wrap:balance}
+R .mindsay-nom-je-veux .mindsay-lien-fleche{position:absolute;top:22px;right:22px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;transition:background-color .25s ease,color .25s ease,transform .4s cubic-bezier(.16,1,.3,1)}
+R .mindsay-nom-je-veux .mindsay-lien-fleche svg{width:18px;height:18px}
+R .mindsay-nom-je-veux .mindsay-lien::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+R .mindsay-nom-je-veux a.mindsay-lien:hover{transform:translateY(-4px)}
+R .mindsay-nom-je-veux a.mindsay-lien:hover::before{transform:scale(1.06)}
+R .mindsay-nom-je-veux a.mindsay-lien:hover .mindsay-lien-image{transform:scale(1.07) rotate(-4deg)}
+R .mindsay-nom-je-veux a.mindsay-lien:hover .mindsay-lien-fleche{transform:translate(2px,-2px)}
+
+/* ===== Geste 3 : « Pour démarrer », titre à gauche et parcours numéroté à droite ===== */
+R .mindsay-nom-demarrer{display:grid !important;grid-template-columns:minmax(0,290px) minmax(0,1fr);column-gap:56px;align-items:start}
+R .mindsay-nom-demarrer .mindsay-bloc-titre{position:sticky;top:96px;margin:0 !important;font-size:2.125rem !important;line-height:1.08 !important;letter-spacing:-.03em !important}
+R .mindsay-nom-demarrer .mindsay-bloc-titre::after{content:'';display:block;width:48px;height:4px;margin-top:20px;border-radius:4px;background:linear-gradient(90deg,#E0622D,#F0788F)}
+R .mindsay-nom-demarrer .mindsay-liste-articles{counter-reset:etape;border:1px solid #EADCD8;border-radius:22px;background:#FFFFFF;overflow:hidden;box-shadow:0 1px 2px rgba(42,22,32,.05),0 14px 34px rgba(42,22,32,.07)}
+R .mindsay-nom-demarrer .mindsay-lien-article{counter-increment:etape;display:flex !important;align-items:center;gap:18px;padding:19px 24px !important;border-bottom:1px solid #F3E9E6 !important;transition:background-color .2s ease}
+R .mindsay-nom-demarrer .mindsay-lien-article:last-child{border-bottom:0 !important}
+R .mindsay-nom-demarrer .mindsay-lien-article::before{content:counter(etape);flex:none;width:34px;height:34px;border-radius:11px;background:#FBE9E1;color:#8A3B1B;font-weight:700;font-size:.9375rem;line-height:34px;text-align:center;transition:background .2s ease,color .2s ease}
+R .mindsay-nom-demarrer .mindsay-lien-article-titre{flex:1 1 auto;font-weight:550;font-size:1.0625rem;color:#2A1620}
+R .mindsay-nom-demarrer .mindsay-lien-article-fleche{color:#8C7480;transition:transform .3s cubic-bezier(.16,1,.3,1),color .2s ease}
+R .mindsay-nom-demarrer .mindsay-lien-article:hover{background:#FFF5EF}
+R .mindsay-nom-demarrer .mindsay-lien-article:hover::before{background:#B4532A;color:#FFFFFF}
+R .mindsay-nom-demarrer .mindsay-lien-article:hover .mindsay-lien-article-fleche{color:#B4532A;transform:translateX(4px)}
+
+/* ===== Rubriques illustrées : une bande d'illustration et une icône par rubrique ===== */
+R .mindsay-nom-rubriques .mindsay-carte-section{position:relative;display:flex !important;flex-direction:column !important;gap:2px;background:#FFFFFF !important;border:1px solid #EADCD8 !important;border-radius:22px !important;padding:12px 12px 20px !important;box-shadow:0 1px 2px rgba(42,22,32,.04) !important;transition:border-color .25s ease,transform .4s cubic-bezier(.16,1,.3,1),box-shadow .3s ease}
+R .mindsay-nom-rubriques .mindsay-carte-section:hover{border-color:#E3B9A6 !important;transform:translateY(-4px);box-shadow:0 20px 40px rgba(42,22,32,.14) !important}
+R .mindsay-nom-rubriques .mindsay-carte-section-icone{display:none !important}
+R .mindsay-nom-rubriques .mindsay-carte-section::before{content:'';display:block;width:100%;height:104px;border-radius:calc(22px - 8px);margin-bottom:14px}
+R .mindsay-nom-rubriques .mindsay-carte-section-nom{display:block;padding-inline:8px;font-size:1.0625rem !important;font-weight:700 !important;letter-spacing:.02em;color:#2A1620 !important}
+R .mindsay-nom-rubriques .mindsay-carte-section-nombre,R .mindsay-nom-rubriques .mindsay-carte-section-description{display:block;padding-inline:8px;font-size:.9375rem !important;color:#5E4651 !important}
+R .mindsay-nom-rubriques .mindsay-carte-section::after{content:'→';position:absolute;right:22px;bottom:18px;color:#B4532A;font-weight:700;opacity:0;transform:translateX(-8px);transition:opacity .25s ease,transform .35s cubic-bezier(.16,1,.3,1)}
+R .mindsay-nom-rubriques .mindsay-carte-section:hover::after{opacity:1;transform:none}
+
+/* ===== Nouveautés en frise (3 à 5 entrées réelles, tenues à jour) ===== */
+R .mindsay-nom-nouveautes .mindsay-bloc-titre{border-bottom:0 !important;padding-bottom:0 !important}
+R .mindsay-nom-nouveautes .mindsay-liste-articles{position:relative;margin-top:22px;padding-left:34px;border-top:0 !important}
+R .mindsay-nom-nouveautes .mindsay-liste-articles::before{content:'';position:absolute;left:5px;top:22px;bottom:22px;width:1px}
+R .mindsay-nom-nouveautes .mindsay-lien-article{position:relative;border-bottom:0 !important;border-radius:14px;padding:15px 18px !important;transition:background-color .2s ease}
+R .mindsay-nom-nouveautes .mindsay-lien-article-titre{font-size:1.0625rem;font-weight:500}
+R .mindsay-nom-nouveautes .mindsay-lien-article::before{content:'';position:absolute;left:-34px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%}
+R .mindsay-nom-nouveautes .mindsay-lien-article-fleche{opacity:.7;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s ease}
+R .mindsay-nom-nouveautes .mindsay-lien-article:hover .mindsay-lien-article-fleche{opacity:1;transform:translateX(4px)}
+
+/* ===== Besoin d'aide : les canaux de contact ===== */
+R .mindsay-nom-contact .mindsay-bloc-contact{display:flex !important;flex-direction:row !important;text-align:left !important;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 40px;padding:30px 36px !important;border-radius:22px}
+R .mindsay-nom-contact .mindsay-bloc-titre{margin:0 !important;font-size:1.625rem !important}
+R .mindsay-nom-contact .mindsay-contact-canaux{display:flex !important;flex-direction:row !important;flex-wrap:wrap;gap:12px;margin:0 !important}
+R .mindsay-nom-contact .mindsay-contact-canal{display:inline-flex !important;align-items:center;gap:14px;padding:16px 24px !important;border-radius:16px !important;background:#B4532A !important;color:#FFFFFF !important;font-weight:650;box-shadow:0 8px 20px rgba(180,83,42,.28);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease}
+R .mindsay-nom-contact .mindsay-contact-canal *{color:#FFFFFF !important}
+R .mindsay-nom-contact a.mindsay-contact-canal:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(180,83,42,.38)}
+
+/* ===== Pages intérieures : fil d'Ariane collant, menu à pastille, article en panneau, sommaire en carte ===== */
+R .mindsay-fil a{color:#5E4651 !important;transition:color .15s ease}
+R .mindsay-fil a:hover{color:#B4532A !important}
+R .mindsay-fil li:last-child{color:#2A1620 !important;font-weight:600}
+R .mindsay-fil-barre button{background:#FFFFFF !important;border-color:#EADCD8 !important;border-radius:12px !important}
+R .mindsay-menu{--mindsay-menu-largeur:17rem}
+R .mindsay-menu *,R .mindsay-fil-barre *,R .mindsay-sommaire-titre,R .mindsay-page-titre{text-transform:none !important;letter-spacing:normal !important}
+R .mindsay-menu-section-titre{color:#5E4651 !important;font-weight:650;text-decoration:none !important;transition:background-color .15s ease,color .15s ease}
+R .mindsay-menu-section-titre:hover{background:#FFF5EF !important;color:#2A1620 !important}
+R .mindsay-menu-section-titre[aria-current="page"],R .mindsay-menu-section-titre[aria-current="true"]{background:#FBE9E1 !important;color:#8A3B1B !important;font-weight:700}
+R .mindsay-menu-section-icone{color:#8C7480 !important}
+R .mindsay-menu-sous-section,R .mindsay-menu-sous-section *{white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
+R .mindsay-menu-sous-section{color:#5E4651 !important;line-height:1.35;border-radius:9px;padding:4px 10px !important;transition:background-color .15s ease,color .15s ease}
+R .mindsay-menu-sous-section:hover{background:#FFF5EF !important;color:#2A1620 !important}
+R .mindsay-menu-sous-section[aria-current="page"],R .mindsay-menu-sous-section[aria-current="true"]{background:#FFFFFF !important;color:#8A3B1B !important;font-weight:650;box-shadow:0 0 0 1px #E3B9A6,0 4px 12px rgba(42,22,32,.1)}
+R .mindsay-article-grille{gap:56px !important}
+R .mindsay-page-cadre{padding-left:32px !important;padding-right:32px !important}
+R .mindsay-article{position:relative;background:#FFFFFF;border:1px solid #EADCD8;border-radius:calc(22px + 2px);overflow:hidden;box-shadow:0 1px 2px rgba(42,22,32,.05),0 24px 60px rgba(42,22,32,.08);max-width:54rem !important}
+R .mindsay-article-texte{padding:38px 48px 6px}
+R .mindsay-article > div:last-child{padding:6px 48px 38px;margin-top:0 !important}
+R .mindsay-article-texte .hc-article-body{font-size:1.0625rem;line-height:1.78;color:#2F1D26}
+R .mindsay-article-texte .hc-article-body > :first-child{margin-top:0 !important}
+R .mindsay-article-texte h2{font-size:1.625rem;line-height:1.2;letter-spacing:-.022em;font-weight:700;color:#2A1620;margin-top:2.2em}
+R .mindsay-article-texte h3{font-size:1.25rem;letter-spacing:-.015em;font-weight:650;color:#2A1620}
+R .mindsay-article-texte strong{color:#2A1620}
+R .mindsay-article-texte a{color:#8A3B1B;text-decoration-color:rgba(180,83,42,.4);text-underline-offset:3px;transition:text-decoration-color .15s ease}
+R .mindsay-article-texte a:hover{text-decoration-color:#B4532A}
+R .mindsay-article-texte img{border-radius:14px}
+R .mindsay-article-texte code{background:#FBE9E1;color:#8A3B1B;padding:.12em .42em;border-radius:6px;font-size:.9em}
+R .mindsay-article-texte pre{background:#1C0F18;color:#F3E6DD;border-radius:14px;padding:18px 20px;overflow:auto}
+R .mindsay-article-texte pre code{background:none;color:inherit;padding:0}
+R .mindsay-article-texte ol > li::marker{color:#B4532A;font-weight:700}
+R .mindsay-article-texte ul > li::marker{color:#8C7480}
+R .mindsay-pagination-retour,R .mindsay-pagination-haut{color:#8A3B1B !important;font-weight:600}
+R .mindsay-sommaire-titre{color:#2A1620 !important;font-weight:700}
+R .mindsay-sommaire > div{background:#FFFFFF !important;border:1px solid #EADCD8 !important;border-radius:22px !important;box-shadow:0 1px 2px rgba(42,22,32,.04)}
+R .mindsay-sommaire a{transition:color .15s ease}
+R .mindsay-sommaire a:hover{color:#B4532A !important}
+R .mindsay-page-cadre .mindsay-page-titre{font-size:2rem !important;line-height:1.08 !important;letter-spacing:-.032em !important;color:#2A1620 !important}
+R .mindsay-page-cadre .mindsay-groupe-articles{background:#FFFFFF;border:1px solid #EADCD8 !important;border-radius:22px !important;overflow:hidden;box-shadow:0 1px 2px rgba(42,22,32,.05),0 14px 34px rgba(42,22,32,.07)}
+R .mindsay-page-cadre .mindsay-lien-article{transition:background-color .2s ease}
+R .mindsay-page-cadre .mindsay-lien-article:hover{background:#FFF5EF !important}
+R .mindsay-page-cadre .mindsay-lien-article-fleche{transition:transform .3s cubic-bezier(.16,1,.3,1),color .2s ease}
+R .mindsay-page-cadre .mindsay-lien-article:hover .mindsay-lien-article-fleche{color:#B4532A;transform:translateX(4px)}
+R .mindsay-pagination-page[aria-current="page"],R .mindsay-pagination-page[aria-current="true"]{background:#B4532A !important;color:#FFFFFF !important;border-color:#B4532A !important}
+
+/* ===== Pages de parcours : étapes numérotées reliées par un trait, recherche, pour aller plus loin ===== */
+R .mindsay-nom-parcours .mindsay-bloc-titre,R .mindsay-nom-parcours-suite .mindsay-bloc-titre{font-size:1.75rem !important;letter-spacing:-.025em !important}
+R .mindsay-blocs{counter-reset:pas}
+R .mindsay-nom-parcours .mindsay-liste-articles{display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:14px !important;position:relative}
+R .mindsay-nom-parcours .mindsay-liste-articles::before{content:'';position:absolute;left:46px;top:40px;bottom:40px;width:2px;background:linear-gradient(180deg,#E3B9A6,#EADCD8);border-radius:2px}
+R .mindsay-nom-parcours .mindsay-carte-article{counter-increment:pas;position:relative;z-index:1;display:flex !important;flex-direction:column !important;justify-content:center;gap:5px;min-height:96px;padding:22px 64px 22px 96px !important;background:#FFFFFF !important;border:1px solid #EADCD8 !important;border-radius:22px !important;box-shadow:0 1px 2px rgba(42,22,32,.05) !important;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .2s ease,box-shadow .3s ease}
+R .mindsay-nom-parcours .mindsay-carte-article > span:first-child{font-size:1.1875rem;font-weight:650;letter-spacing:-.012em;color:#2A1620 !important}
+R .mindsay-nom-parcours .mindsay-carte-article-description{font-size:1rem;line-height:1.5;color:#5E4651 !important}
+R .mindsay-nom-parcours .mindsay-carte-article::before{content:counter(pas);position:absolute;left:24px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:15px;display:grid;place-items:center;background:#FBE9E1;color:#8A3B1B;font-size:1.125rem;font-weight:700;transition:background .2s ease,color .2s ease}
+R .mindsay-nom-parcours .mindsay-carte-article::after{content:'→';position:absolute;right:28px;top:50%;margin-top:-13px;font-size:1.25rem;color:#8C7480;transition:transform .3s cubic-bezier(.16,1,.3,1),color .2s ease}
+R .mindsay-nom-parcours a.mindsay-carte-article:hover{transform:translateY(-3px);border-color:#E3B9A6 !important;box-shadow:0 18px 38px rgba(42,22,32,.14) !important}
+R .mindsay-nom-parcours a.mindsay-carte-article:hover::before{background:#B4532A;color:#FFFFFF}
+R .mindsay-nom-parcours a.mindsay-carte-article:hover::after{transform:translateX(5px);color:#B4532A}
+R .mindsay-nom-parcours-recherche .mindsay-recherche{max-width:720px;border:1px solid #EADCD8 !important;box-shadow:0 1px 2px rgba(42,22,32,.05),0 12px 28px rgba(42,22,32,.12) !important}
+R .mindsay-nom-parcours-suite .mindsay-liste-articles{display:block !important;border:1px solid #EADCD8;border-radius:22px;background:#FFFFFF;overflow:hidden;box-shadow:0 1px 2px rgba(42,22,32,.04)}
+R .mindsay-nom-parcours-suite .mindsay-lien-article{padding:18px 24px !important;border-bottom:1px solid #F3E9E6 !important;transition:background-color .2s ease}
+R .mindsay-nom-parcours-suite .mindsay-lien-article:last-child{border-bottom:0 !important}
+R .mindsay-nom-parcours-suite .mindsay-lien-article-titre{font-weight:550;color:#2A1620}
+R .mindsay-nom-parcours-suite .mindsay-lien-article:hover{background:#FFF5EF}
+R .mindsay-nom-parcours-suite .mindsay-lien-article-fleche{color:#8C7480;transition:transform .3s cubic-bezier(.16,1,.3,1),color .2s ease}
+R .mindsay-nom-parcours-suite .mindsay-lien-article:hover .mindsay-lien-article-fleche{color:#B4532A;transform:translateX(4px)}
+
+/* ===== Page d'entrée d'une grosse rubrique : par où commencer, tâches courantes, tout parcourir ===== */
+R .mindsay-nom-commencer .mindsay-liste-articles{counter-reset:pas;display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:12px !important}
+R .mindsay-nom-commencer .mindsay-carte-article{counter-increment:pas;position:relative;display:flex !important;flex-direction:column !important;gap:3px;padding:18px 54px 18px 74px !important;background:#FFFFFF !important;border:1px solid #EADCD8 !important;border-radius:22px !important;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .2s ease,box-shadow .3s ease}
+R .mindsay-nom-commencer .mindsay-carte-article > span:first-child{font-size:1.0625rem;font-weight:650;color:#2A1620 !important}
+R .mindsay-nom-commencer .mindsay-carte-article-description{font-size:.9375rem;line-height:1.45;color:#5E4651 !important}
+R .mindsay-nom-commencer .mindsay-carte-article::before{content:counter(pas);position:absolute;left:20px;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:12px;display:grid;place-items:center;background:#FBE9E1;color:#8A3B1B;font-weight:700}
+R .mindsay-nom-commencer .mindsay-carte-article::after{content:'→';position:absolute;right:22px;top:50%;margin-top:-12px;color:#8C7480;transition:transform .3s cubic-bezier(.16,1,.3,1),color .2s ease}
+R .mindsay-nom-commencer a.mindsay-carte-article:hover{transform:translateY(-2px);border-color:#E3B9A6 !important;box-shadow:0 14px 30px rgba(42,22,32,.12)}
+R .mindsay-nom-commencer a.mindsay-carte-article:hover::after{transform:translateX(4px);color:#B4532A}
+R .mindsay-nom-courantes .mindsay-liste-articles{display:block !important;border:1px solid #EADCD8;border-radius:22px;background:#FFFFFF;overflow:hidden}
+R .mindsay-nom-courantes .mindsay-lien-article{padding:15px 20px !important;border-bottom:1px solid #F3E9E6 !important;transition:background-color .2s ease}
+R .mindsay-nom-courantes .mindsay-lien-article:last-child{border-bottom:0 !important}
+R .mindsay-nom-courantes .mindsay-lien-article:hover{background:#FFF5EF}
+R .mindsay-nom-courantes .mindsay-lien-article-titre{font-weight:550;color:#2A1620}
+R .mindsay-nom-parcourir .mindsay-lien{display:inline-flex !important;align-items:center;gap:10px;padding:14px 22px !important;border-radius:16px !important;background:#B4532A !important;color:#FFFFFF !important;font-weight:650;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease}
+R .mindsay-nom-parcourir .mindsay-lien *{color:#FFFFFF !important}
+R .mindsay-nom-parcourir a.mindsay-lien:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(180,83,42,.35)}
+
+/* ===== Entrée en douceur : l'état final est l'état par défaut ===== */
+@keyframes lumen-monte{from{opacity:0;transform:translateY(16px)}}
+R .mindsay-bandeau-titre,R .mindsay-bandeau-sous-titre,R .mindsay-recherche-zone{animation:lumen-monte .8s cubic-bezier(.16,1,.3,1) backwards}
+R .mindsay-bandeau-sous-titre{animation-delay:.08s}
+R .mindsay-recherche-zone{animation-delay:.16s}
+R .mindsay-nom-je-veux .mindsay-lien{animation:lumen-monte .8s cubic-bezier(.16,1,.3,1) backwards}
+R .mindsay-nom-je-veux .mindsay-lien:nth-child(2){animation-delay:.07s}
+R .mindsay-nom-je-veux .mindsay-lien:nth-child(3){animation-delay:.14s}
+R .mindsay-nom-je-veux .mindsay-lien:nth-child(4){animation-delay:.21s}
+
+/* ===== Petits écrans ===== */
+@media (max-width:860px){
+R .mindsay-bandeau{padding-block:52px 46px !important}
+R .mindsay-nom-je-veux .mindsay-liens{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+R .mindsay-nom-je-veux .mindsay-lien,R .mindsay-nom-je-veux .mindsay-lien:nth-child(1),R .mindsay-nom-je-veux .mindsay-lien:nth-child(4){grid-column:span 1;min-height:160px}
+R .mindsay-nom-demarrer{grid-template-columns:minmax(0,1fr);row-gap:18px}
+R .mindsay-nom-demarrer .mindsay-bloc-titre{position:static}
+R .mindsay-nom-nouveautes{padding:30px 20px 24px !important}
+R .mindsay-article > .mindsay-retour{padding:18px 22px 0 !important}
+R .mindsay-article > header{padding:14px 22px 28px !important}
+R .mindsay-article-texte{padding:26px 22px 4px}
+R .mindsay-article > div:last-child{padding:6px 22px 28px}
+R .mindsay-nom-parcours .mindsay-carte-article{padding:18px 44px 18px 74px !important}
+R .mindsay-nom-parcours .mindsay-carte-article::before{left:16px;width:40px;height:40px;margin-top:-20px}
+R .mindsay-nom-parcours .mindsay-liste-articles::before{left:35px}
+R .mindsay-nom-parcours .mindsay-carte-article::after{right:16px}
+}
+@media (max-width:520px){
+R .mindsay-marque > span{display:none !important}
+R .mindsay-entete-liens{display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;gap:14px !important}
+R .mindsay-entete-lien{font-size:.8125rem !important}
+R .mindsay-nom-je-veux .mindsay-liens{gap:10px !important}
+R .mindsay-nom-je-veux .mindsay-lien{min-height:132px;padding:16px !important;gap:14px}
+R .mindsay-nom-je-veux .mindsay-lien:nth-child(1),R .mindsay-nom-je-veux .mindsay-lien:nth-child(4){grid-column:span 2}
+R .mindsay-nom-je-veux .mindsay-lien-titre{font-size:1.0625rem}
+R .mindsay-nom-je-veux .mindsay-lien-fleche{display:none}
+R .mindsay-nom-rubriques .mindsay-carte-section::before{height:78px;margin-bottom:10px}
+R .mindsay-nom-contact .mindsay-bloc-contact{padding:24px 22px !important}
+}
+@media (prefers-reduced-motion:reduce){
+R .mindsay-bandeau::after{animation:none !important}
+R .mindsay-bandeau-titre,R .mindsay-bandeau-sous-titre,R .mindsay-recherche-zone,R .mindsay-nom-je-veux .mindsay-lien{animation:none !important}
+R .mindsay-lien,R .mindsay-carte-section,R .mindsay-carte-article,R .mindsay-lien-article,R .mindsay-recherche-exemple,R .mindsay-lien-image,R .mindsay-lien-fleche{transition:none !important}
+R a.mindsay-lien:hover,R .mindsay-carte-section:hover,R a.mindsay-carte-article:hover{transform:none !important}
+}

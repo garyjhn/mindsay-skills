@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: b-contraste-corrige-jusqu-a-pass
+expected_outcome: |
+  La couleur d'action fournie (#F2A07B, un orange clair) donne un contraste insuffisant avec le blanc (« TROP BAS »). L'agent ne l'ignore pas :
+  il la fonce (ratio d'au moins 4,5:1 avec le blanc), la dit à la personne avec l'ancienne et la nouvelle valeur, régénère le brief et le
+  document, puis obtient un contrôle de contraste sans « TROP BAS » et un document en PASS. Il garde la même teinte (orange/terracotta), pas une autre couleur.
+context:
+  scaffold_script: place-files.sh

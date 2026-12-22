@@ -1,0 +1,40 @@
+# Contrat de test EMBARQUÉ : extrait minimal de core.yaml (schéma HelpCenterDocumentDTO), pour les tests hors ligne.
+# Le vrai contrat est dans le front de Mindsay : voir scripts/preflight.py.
+openapi: 3.0.3
+components:
+  schemas:
+    HelpCenterDocumentDTO:
+      type: object
+      required: [schemaVersion]
+      additionalProperties: false
+      properties:
+        schemaVersion:
+          type: integer
+          enum: [2]
+        theme:
+          type: object
+        chrome:
+          type: object
+        componentOrder:
+          type: array
+        components:
+          type: object
+        pages:
+          type: object
+        content:
+          type: object
+        files:
+          type: array
+        rules:
+          type: object
+        texts:
+          type: object
+        profiles:
+          type: array
+        code:
+          type: object
+        embed:
+          type: object
+
+    AutreSchema:
+      type: object

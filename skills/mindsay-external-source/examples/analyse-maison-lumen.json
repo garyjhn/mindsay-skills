@@ -1,0 +1,199 @@
+{
+ "id": "00000000-0000-4000-8000-000000000001",
+ "url": "https://maison-lumen.example",
+ "status": "READY",
+ "includeSubdomains": false,
+ "pageLimit": 150,
+ "pagesFound": 35,
+ "duplicatesMerged": 4,
+ "ignoredQueryUrls": 1,
+ "sitemapFound": true,
+ "crawlIncomplete": false,
+ "rubriques": [
+  {
+   "rubrique": null,
+   "pages": [
+    {
+     "url": "https://maison-lumen.example/",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/contact",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/a-propos",
+     "suggestedSelected": true
+    }
+   ]
+  },
+  {
+   "rubrique": "livraison",
+   "pages": [
+    {
+     "url": "https://maison-lumen.example/livraison",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/livraison/delais",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/livraison/suivi-de-commande",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/livraison/retard",
+     "suggestedSelected": true
+    }
+   ]
+  },
+  {
+   "rubrique": "retours",
+   "pages": [
+    {
+     "url": "https://maison-lumen.example/retours",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/retours/remboursement",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/retours/echange",
+     "suggestedSelected": true
+    }
+   ]
+  },
+  {
+   "rubrique": "entretien",
+   "pages": [
+    {
+     "url": "https://maison-lumen.example/entretien/bougies",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/entretien/luminaires",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/entretien/cire-sur-nappe",
+     "suggestedSelected": true
+    }
+   ]
+  },
+  {
+   "rubrique": "blog",
+   "pages": [
+    {
+     "url": "https://maison-lumen.example/blog/idees-cadeaux-noel",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/blog/page/2",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/blog/page/3",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/blog/tag/bougies",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/blog/auteur/claire",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/blog/article-1",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/blog/article-2",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/blog/article-3",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/blog/article-4",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/blog/article-5",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/blog/article-6",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/blog/article-7",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/blog/article-8",
+     "suggestedSelected": true
+    }
+   ]
+  },
+  {
+   "rubrique": "cgv",
+   "pages": [
+    {
+     "url": "https://maison-lumen.example/cgv",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/mentions-legales",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/confidentialite",
+     "suggestedSelected": true
+    }
+   ]
+  },
+  {
+   "rubrique": "panier",
+   "pages": [
+    {
+     "url": "https://maison-lumen.example/panier",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/commande",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/mon-compte",
+     "suggestedSelected": true
+    }
+   ]
+  },
+  {
+   "rubrique": "en",
+   "pages": [
+    {
+     "url": "https://maison-lumen.example/en/shipping",
+     "suggestedSelected": true
+    },
+    {
+     "url": "https://maison-lumen.example/en/returns",
+     "suggestedSelected": true
+    }
+   ]
+  },
+  {
+   "rubrique": "recherche",
+   "pages": [
+    {
+     "url": "https://maison-lumen.example/recherche?q=bougie",
+     "suggestedSelected": true
+    }
+   ]
+  }
+ ]
+}

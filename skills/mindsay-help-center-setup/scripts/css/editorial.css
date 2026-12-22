@@ -1,0 +1,25 @@
+/* Préset « editorial » : angles vifs, filets francs, titres en capitales. Sport, médias, marques de caractère. */
+R .mindsay-carte-section {
+  border: 0;
+  border-radius: 0;
+  background: color-mix(in srgb, {{TEXT}} 5%, #fff);
+  padding: 28px 20px;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+R label.mindsay-carte-section:hover,
+R a.mindsay-carte-section[href]:hover {
+  background: {{HERO_BG}};
+  color: #fff;
+}
+R .mindsay-lien-article {
+  border-bottom: 2px solid {{TEXT}};
+}
+R .mindsay-recherche-champ,
+R .mindsay-recherche {
+  border-radius: 0;
+}
+R .mindsay-bandeau-titre {
+  text-transform: uppercase;
+  font-weight: 400;
+}

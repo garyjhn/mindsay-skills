@@ -1,0 +1,20 @@
+/* Préset « clean » : cartes douces, fond clair, bordures fines. Convient à la plupart des marques grand public et SaaS. */
+R .mindsay-carte-section {
+  border: 1px solid {{BORDER}};
+  border-radius: {{RADIUS}};
+  background: #fff;
+  padding: 20px;
+}
+R label.mindsay-carte-section:hover,
+R a.mindsay-carte-section[href]:hover {
+  box-shadow: 0 4px 16px rgba(17, 24, 39, .07);
+}
+R .mindsay-lien-article {
+  border-bottom: 1px solid {{BORDER}};
+}
+R .mindsay-recherche-champ {
+  border-radius: {{RADIUS}};
+}
+R .mindsay-bandeau-titre {
+  font-weight: 700;
+}

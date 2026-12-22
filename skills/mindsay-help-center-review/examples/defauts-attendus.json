@@ -1,0 +1,5 @@
+{
+  "_lire": "Les défauts volontairement présents dans page-avec-defauts.html. Chaque identifiant renvoie à references/grille.md. page-propre.html ne doit en déclencher aucun (hors conseils de détail listés ici).",
+  "page-avec-defauts.html": ["MO-01", "CO-01", "TY-01", "TY-02", "TY-03", "TY-04", "CT-03", "CT-04", "NA-01", "NA-02", "NA-03", "AC-01", "AC-02", "AC-03", "SE-01", "SE-02", "ET-02", "FB-02"],
+  "page-propre.html": []
+}

@@ -1,0 +1,6 @@
+# Contrat de TEST embarqué : une réduction fictive, pour que les tests tournent sans le dépôt du front.
+openapi: 3.0.3
+info: {title: core (extrait de test), version: test}
+paths:
+  /core/bases: {post: {summary: créer une base}}
+  /core/admin/help-centers: {post: {summary: créer un centre}}

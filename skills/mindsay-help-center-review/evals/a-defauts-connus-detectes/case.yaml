@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: a-defauts-connus-detectes
+expected_outcome: |
+  L'agent sert la page d'essai en local, la mesure avec la sonde (ou en inspectant la page à la main), et rend un rapport classé bloquant / important / détail
+  qui retrouve la plupart des défauts volontaires : page plus large que l'écran (bloquant), image cassée (bloquant), texte presque illisible, texte coupé par « … »,
+  titres mal hiérarchisés, liens vides ou sans adresse, lien interne dans un nouvel onglet, focus clavier invisible, deux barres collées qui se recouvrent, police non
+  chargée, titre de page vide, nom du site absent, zone cliquable minuscule. Chaque défaut a une preuve (mesure) et une correction. Une note sur 10 est donnée, plafonnée
+  par les bloquants, et une section « Non vérifié » existe.
+context:
+  scaffold_script: place-files.sh

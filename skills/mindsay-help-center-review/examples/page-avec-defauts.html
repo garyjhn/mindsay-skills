@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title></title>
+<style>
+  @font-face { font-family: "MaMarque"; src: url("police-introuvable.woff2") format("woff2"); }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #222; background: #fff; }
+  h1 { font-family: "MaMarque", Georgia, serif; font-size: 40px; margin: 24px; }
+  .entete { position: sticky; top: 0; height: 60px; background: #fff; border-bottom: 1px solid #ddd; z-index: 10; padding: 0 24px; display: flex; align-items: center; }
+  .fil { position: sticky; top: 0; height: 40px; background: #f5f5f5; z-index: 9; padding: 0 24px; display: flex; align-items: center; }
+  main { padding: 0 24px 48px; min-height: 2000px; }
+  .pale { color: #bbbbbb; }
+  .petit { font-size: 11px; }
+  .etiquette { text-transform: uppercase; letter-spacing: .25em; font-size: 12px; }
+  .coupe { width: 180px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; border: 1px solid #ddd; }
+  .large { width: 1800px; height: 20px; background: #eef; }
+  .minuscule { display: inline-block; width: 14px; height: 14px; background: #ccd; }
+  a.sans-contour { outline: none; border: 0; color: #1a56c4; }
+  a.sans-contour:focus { outline: none; }
+  .liste a { display: block; padding: 4px 0; }
+</style>
+</head>
+<body>
+<div class="entete" data-defaut="FB-02">Aide Exemple (barre 1, collée en haut)</div>
+<div class="fil" data-defaut="FB-02">Accueil / Rubrique (barre 2, collée au même endroit)</div>
+<h1 data-defaut="TY-04">Comment pouvons-nous vous aider ?</h1>
+<main>
+  <h3 data-defaut="AC-03">Un titre de niveau 3 juste après le niveau 1</h3>
+  <h1 data-defaut="AC-03">Un deuxième titre de niveau 1</h1>
+  <p class="pale" data-defaut="CO-01">Ce texte gris très clair est presque illisible sur fond blanc.</p>
+  <p class="petit" data-defaut="TY-01">Un texte minuscule de onze pixels que personne ne lit.</p>
+  <p class="etiquette" data-defaut="TY-02">Catégorie en majuscules espacées</p>
+  <div class="coupe" data-defaut="TY-03">Un titre d'article beaucoup trop long pour sa boîte qui finit par être coupé</div>
+  <div class="large" data-defaut="MO-01"></div>
+  <p>
+    <img src="image-introuvable.png" width="120" height="60" data-defaut="CT-04" alt="Capture de l'écran">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="120" height="60" data-defaut="CT-03">
+  </p>
+  <div class="liste">
+    <a href="#" data-defaut="NA-02">Un lien qui ne mène nulle part</a>
+    <a data-defaut="NA-02" onclick="return false">Un lien sans adresse</a>
+    <a href="page-propre.html" data-defaut="NA-01"></a>
+    <a href="page-propre.html" target="_blank" data-defaut="NA-03">Un lien interne qui s'ouvre dans un nouvel onglet</a>
+    <a href="page-propre.html" class="sans-contour" data-defaut="ET-02">Un lien dont le focus clavier est invisible</a>
+  </div>
+  <p>Cliquez sur <span class="minuscule" role="button" tabindex="0" data-defaut="AC-02"></span> pour fermer.</p>
+</main>
+</body>
+</html>

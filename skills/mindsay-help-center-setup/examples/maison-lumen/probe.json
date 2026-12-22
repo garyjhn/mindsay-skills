@@ -1,0 +1,20 @@
+{
+  "brand": {
+    "name": "Maison Lumen (exemple fictif)",
+    "primary": "#B4532A",
+    "accent": "#B4532A",
+    "bg": "#FFFFFF",
+    "text": "#2B1B14",
+    "textSecondary": "#5A463C",
+    "textMuted": "#6F5B50",
+    "border": "#EADFD8",
+    "heroBg": "#3A2016",
+    "heroText": "#FFFFFF",
+    "radius": 14,
+    "fonts": {
+      "heading": {"family": "Poppins"},
+      "body": {"family": "Inter"}
+    }
+  },
+  "assets": []
+}

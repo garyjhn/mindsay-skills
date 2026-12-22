@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: relire-depannage-sans-reecrire
+expected_outcome: |
+  Le skill rend un diagnostic, pas une réécriture : le brief, un tableau « règle, constat dans l'article, correction » de 8 lignes au plus, classé du plus gênant au moins gênant, chaque ligne citant le passage fautif. Les problèmes attendus sont repérés : l'ouverture annonce la page au lieu de décrire le symptôme, l'intertitre « Généralités » et « Autres causes » sont vagues, les causes les plus simples et les plus fréquentes (mot de passe, indésirables, filtre) arrivent en dernier après un paragraphe technique de DNS, ce paragraphe dense de plus de 60 mots utilise des termes non expliqués (MX, SPF, SMTP), la page n'est pas structurée en symptôme, cause, correction, le point d'exclamation, l'absence de liste d'informations à fournir au support. Le fichier d'origine n'est pas modifié et aucun article réécrit n'est livré. La réponse propose de réécrire ensuite si la personne le souhaite.
+
+context:
+  scaffold_script: place-files.sh

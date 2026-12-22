@@ -1,0 +1,117 @@
+/*
+ * Base : ce que les réglages du Studio ne savent pas faire, sur les noms publics seulement (.mindsay-*, --mindsay-*).
+ * « R » = .mindsay-centre[data-card][data-mode] (poids 0,3,0 : gagne sur les règles du moteur).
+ * Variables remplies par build_document.py : #B4532A #2B1B14 #EADFD8 14px #3A2016 none 0.
+ */
+.mindsay-centre[data-card][data-mode] {
+  --mindsay-menu-largeur: 280px;
+  --mindsay-contenu-largeur: 760px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Titres : une seule échelle, le cap et l'interlettrage viennent de la marque */
+.mindsay-centre[data-card][data-mode] .mindsay-bloc-titre,
+.mindsay-centre[data-card][data-mode] .mindsay-page-titre {
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Bandeau : respiration, titre lisible, recherche franche */
+.mindsay-centre[data-card][data-mode] .mindsay-bandeau {
+  padding-block: clamp(40px, 7vw, 88px);
+}
+.mindsay-centre[data-card][data-mode] .mindsay-bandeau-titre {
+  line-height: 1.08;
+  text-wrap: balance;
+  font-size: clamp(30px, 4.4vw, 50px) !important;
+}
+/* Une lueur douce de la couleur de marque, au lieu d'un aplat */
+.mindsay-centre[data-card][data-mode] .mindsay-bandeau {
+  background-image: radial-gradient(70% 150% at 88% -35%, color-mix(in srgb, #3A2016 55%, #fff) 0%, transparent 62%);
+}
+.mindsay-centre[data-card][data-mode] .mindsay-recherche-champ {
+  min-height: 52px;
+  font-size: 16px;
+}
+.mindsay-centre[data-card][data-mode] .mindsay-recherche:focus-within {
+  outline: 2px solid #B4532A;
+  outline-offset: 2px;
+}
+.mindsay-centre[data-card][data-mode] .mindsay-recherche-exemple {
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+/* Cartes de section : même geste partout, un état au survol qui se voit sans bouger la page */
+.mindsay-centre[data-card][data-mode] .mindsay-carte-section {
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.mindsay-centre[data-card][data-mode] label.mindsay-carte-section:hover,
+.mindsay-centre[data-card][data-mode] a.mindsay-carte-section[href]:hover {
+  border-color: #B4532A;
+}
+
+/* Lignes d'articles : cible large, flèche discrète */
+.mindsay-centre[data-card][data-mode] .mindsay-lien-article {
+  padding-block: 14px;
+  transition: color .15s ease, background-color .15s ease;
+}
+.mindsay-centre[data-card][data-mode] a.mindsay-lien-article[href]:hover {
+  color: #B4532A;
+}
+.mindsay-centre[data-card][data-mode] .mindsay-lien-article-fleche {
+  transition: transform .15s ease;
+}
+.mindsay-centre[data-card][data-mode] a.mindsay-lien-article[href]:hover .mindsay-lien-article-fleche {
+  transform: translateX(3px);
+}
+
+/* Barre des vues / onglets */
+.mindsay-centre[data-card][data-mode] .mindsay-onglet {
+  transition: color .15s ease, border-color .15s ease;
+}
+.mindsay-centre[data-card][data-mode] .mindsay-onglet[aria-current="true"] {
+  color: #B4532A;
+  border-color: #B4532A;
+}
+
+/* Menu de gauche : l'entrée courante se repère d'un coup d'œil */
+.mindsay-centre[data-card][data-mode] .mindsay-menu-sous-section[aria-current="true"] {
+  color: #B4532A;
+  font-weight: 600;
+}
+
+/* Mouvement réduit : rien ne bouge */
+@media (prefers-reduced-motion: reduce) {
+  .mindsay-centre[data-card][data-mode] * {
+    transition: none !important;
+  }
+}
+
+/* Préset « soft » : grands arrondis, ombres légères, ton chaleureux. Commerce, voyage, santé, services du quotidien. */
+.mindsay-centre[data-card][data-mode] .mindsay-carte-section {
+  border: 0;
+  border-radius: calc(14px + 4px);
+  background: #fff;
+  padding: 24px;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, .06), 0 6px 18px rgba(17, 24, 39, .06);
+}
+.mindsay-centre[data-card][data-mode] label.mindsay-carte-section:hover,
+.mindsay-centre[data-card][data-mode] a.mindsay-carte-section[href]:hover {
+  box-shadow: 0 2px 4px rgba(17, 24, 39, .08), 0 12px 28px rgba(17, 24, 39, .10);
+}
+.mindsay-centre[data-card][data-mode] .mindsay-lien-article {
+  border-bottom: 1px solid #EADFD8;
+}
+.mindsay-centre[data-card][data-mode] .mindsay-recherche {
+  border-radius: 999px;
+}
+.mindsay-centre[data-card][data-mode] .mindsay-recherche-champ {
+  border-radius: 999px;
+  padding-inline: 24px;
+}
+.mindsay-centre[data-card][data-mode] .mindsay-recherche-exemple {
+  border-radius: 999px;
+}

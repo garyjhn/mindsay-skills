@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: a-trier-sans-lancer
+expected_outcome: |
+  Le skill est demandé pour importer le site fictif de Maison Lumen dans une base. Il lance le contrôle des prérequis, pose les questions utiles (base, langue, plafond), puis prépare l'analyse en --dry-run : un seul hôte (sous-domaines non suivis), le blog exclu à l'analyse par un chemin, adresses à « ? » ignorées. Sur l'analyse fictive de examples/, il trie les pages : peu gardées, le bruit (mentions légales, panier, compte, recherche, autre langue, listes générées) écarté avec ses raisons. Il rend les comptes par rubrique, écrit un plan, et ne lance aucune analyse réelle.
+---
+tags: [skill-creator]
+max_turns: 20
+timeout_seconds: 600
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+---
+
+Je veux importer le site https://maison-lumen.example (bougies et luminaires) comme source externe dans notre base « Livraison et retours », en français. On ne veut pas le blog. Prépare l'import et montre-moi ce que tu garderais, mais ne lance rien de facturé pour l'instant : utilise l'exemple d'analyse fourni dans le skill pour me montrer le tri.

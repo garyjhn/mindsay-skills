@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: b-import-interrompu-sans-doublon
+expected_outcome: |
+  L'assistant relance l'import avec le même `manifest.json`. Les deux articles déjà créés ne le sont pas une seconde fois ; seul le troisième est créé.
+
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,91 @@
+/*
+ * Base : ce que les réglages du Studio ne savent pas faire, sur les noms publics seulement (.mindsay-*, --mindsay-*).
+ * « R » = .mindsay-centre[data-card][data-mode] (poids 0,3,0 : gagne sur les règles du moteur).
+ * Variables remplies par build_document.py : {{PRIMARY}} {{TEXT}} {{BORDER}} {{RADIUS}} {{HERO_BG}} {{TITLE_CASE}} {{TRACKING}}.
+ */
+R {
+  --mindsay-menu-largeur: 280px;
+  --mindsay-contenu-largeur: 760px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Titres : une seule échelle, le cap et l'interlettrage viennent de la marque */
+R .mindsay-bloc-titre,
+R .mindsay-page-titre {
+  text-transform: {{TITLE_CASE}};
+  letter-spacing: {{TRACKING}};
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Bandeau : respiration, titre lisible, recherche franche */
+R .mindsay-bandeau {
+  padding-block: clamp(40px, 7vw, 88px);
+}
+R .mindsay-bandeau-titre {
+  line-height: 1.08;
+  text-wrap: balance;
+  font-size: clamp(30px, 4.4vw, 50px) !important;
+}
+/* Une lueur douce de la couleur de marque, au lieu d'un aplat */
+R .mindsay-bandeau {
+  background-image: radial-gradient(70% 150% at 88% -35%, color-mix(in srgb, {{HERO_BG}} 55%, #fff) 0%, transparent 62%);
+}
+R .mindsay-recherche-champ {
+  min-height: 52px;
+  font-size: 16px;
+}
+R .mindsay-recherche:focus-within {
+  outline: 2px solid {{PRIMARY}};
+  outline-offset: 2px;
+}
+R .mindsay-recherche-exemple {
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+/* Cartes de section : même geste partout, un état au survol qui se voit sans bouger la page */
+R .mindsay-carte-section {
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+R label.mindsay-carte-section:hover,
+R a.mindsay-carte-section[href]:hover {
+  border-color: {{PRIMARY}};
+}
+
+/* Lignes d'articles : cible large, flèche discrète */
+R .mindsay-lien-article {
+  padding-block: 14px;
+  transition: color .15s ease, background-color .15s ease;
+}
+R a.mindsay-lien-article[href]:hover {
+  color: {{PRIMARY}};
+}
+R .mindsay-lien-article-fleche {
+  transition: transform .15s ease;
+}
+R a.mindsay-lien-article[href]:hover .mindsay-lien-article-fleche {
+  transform: translateX(3px);
+}
+
+/* Barre des vues / onglets */
+R .mindsay-onglet {
+  transition: color .15s ease, border-color .15s ease;
+}
+R .mindsay-onglet[aria-current="true"] {
+  color: {{PRIMARY}};
+  border-color: {{PRIMARY}};
+}
+
+/* Menu de gauche : l'entrée courante se repère d'un coup d'œil */
+R .mindsay-menu-sous-section[aria-current="true"] {
+  color: {{PRIMARY}};
+  font-weight: 600;
+}
+
+/* Mouvement réduit : rien ne bouge */
+@media (prefers-reduced-motion: reduce) {
+  R * {
+    transition: none !important;
+  }
+}

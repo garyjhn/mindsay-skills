@@ -1,0 +1,31 @@
+{
+  "locale": "fr",
+  "sections": ["Commandes et paiement", "Livraison", "Retours et remboursements", "Entretien des produits", "Mon compte"],
+  "faq": [
+    "Comment suivre ma commande ?",
+    "Quand vais-je être livré ?",
+    "Comment retourner un article ?",
+    "Quand serai-je remboursé ?",
+    "Comment entretenir une bougie ?",
+    "Comment modifier mon adresse de livraison ?"
+  ],
+  "shortcuts": [
+    {"title": "Suivre ma commande", "article": "Comment suivre ma commande ?"},
+    {"title": "Retourner un article", "article": "Comment retourner un article ?"},
+    {"title": "Délais de livraison", "section": "Livraison"},
+    {"title": "Entretenir mes bougies", "section": "Entretien des produits"}
+  ],
+  "channels": [
+    {"label": "Écrire au service client", "icon": "form", "href": "https://maison-lumen.example/contact", "hours": "Du lundi au vendredi, 9 h à 18 h"}
+  ],
+  "urgent": "",
+  "hero": {
+    "title": "Une question sur votre commande ?",
+    "subtitle": "Livraison, retours, entretien : trouvez votre réponse en quelques mots.",
+    "examples": ["Suivre ma commande", "Retourner un article", "Entretenir une bougie"]
+  },
+  "chrome": {
+    "header": {"title": "Aide Maison Lumen", "links": [{"label": "Retour à la boutique", "url": "https://maison-lumen.example/"}]},
+    "footer": {"copyright": "© Maison Lumen (exemple fictif)", "columns": [{"title": "Boutique", "links": [{"label": "Bougies", "url": "https://maison-lumen.example/bougies"}]}]}
+  }
+}

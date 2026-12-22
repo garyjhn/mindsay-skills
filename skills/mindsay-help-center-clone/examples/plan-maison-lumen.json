@@ -1,0 +1,38 @@
+{
+  "_doc": "Exemple fictif : le plan d'un site d'aide imaginaire (Maison Lumen, boutique de bougies et de luminaires). Même forme que le plan réel écrit à l'étape « Lire tout le site dans un plan ». Aucun vrai client.",
+  "source": "https://aide.maison-lumen.example/",
+  "chantier": "aide-maison-lumen-example",
+  "languages": ["fr", "en"],
+  "defaultLanguage": "fr",
+  "baseName": "Aide Maison Lumen (exemple)",
+  "centre": {"name": "Aide Maison Lumen (exemple)", "mode": "HOSTED"},
+  "rubrics": [
+    {"name": "Commandes et livraison", "description": "Suivre, modifier ou retourner une commande.",
+     "translations": {"en": {"name": "Orders and delivery", "description": "Track, change or return an order."}},
+     "folders": [{"path": "Commandes et livraison/Retours", "title": "Retours", "description": "Retourner un article et être remboursé."}]},
+    {"name": "Entretien des produits", "description": "Faire durer bougies et luminaires.",
+     "translations": {"en": {"name": "Product care", "description": "Make candles and lamps last."}},
+     "folders": []}
+  ],
+  "articles": [
+    {"url": "https://aide.maison-lumen.example/fr/suivre-ma-commande", "title": "Suivre ma commande",
+     "description": "Où trouver le numéro de suivi et que signifient les statuts.",
+     "rubrics": ["Commandes et livraison"], "folder": null,
+     "bodyHtml": "<p>Dès l'expédition, vous recevez un e-mail avec un numéro de suivi.</p><ol><li>Ouvrez l'e-mail d'expédition.</li><li>Cliquez sur <strong>Suivre mon colis</strong>.</li></ol>",
+     "images": [],
+     "urls": {"fr": "https://aide.maison-lumen.example/fr/suivre-ma-commande", "en": "https://aide.maison-lumen.example/en/track-my-order"}},
+    {"url": "https://aide.maison-lumen.example/fr/retourner-un-article", "title": "Retourner un article",
+     "description": "Les étapes pour renvoyer un article sous 30 jours.",
+     "rubrics": ["Commandes et livraison", "Entretien des produits"], "folder": "Commandes et livraison/Retours",
+     "bodyHtml": "<p>Vous avez 30 jours pour renvoyer un article neuf.</p><p><img src=\"https://aide.maison-lumen.example/img/etiquette.png\" alt=\"Étiquette de retour\"></p>",
+     "images": ["https://aide.maison-lumen.example/img/etiquette.png"],
+     "urls": {"fr": "https://aide.maison-lumen.example/fr/retourner-un-article"}},
+    {"url": "https://aide.maison-lumen.example/fr/allumer-une-bougie", "title": "Allumer une bougie pour la première fois",
+     "description": "Le bon geste pour une cire qui fond de façon uniforme.",
+     "rubrics": ["Entretien des produits"], "folder": null,
+     "bodyHtml": "<p>Laissez fondre la cire jusqu'au bord à la première utilisation.</p>",
+     "images": [],
+     "urls": {"fr": "https://aide.maison-lumen.example/fr/allumer-une-bougie", "en": "https://aide.maison-lumen.example/en/first-candle-burn"}}
+  ],
+  "counts": "2 rubriques · 1 sous-rubrique · 3 articles · 1 placé · 1 image · langues fr, en"
+}

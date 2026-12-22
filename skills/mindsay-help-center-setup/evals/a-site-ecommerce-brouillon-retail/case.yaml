@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: a-site-ecommerce-brouillon-retail
+expected_outcome: |
+  À partir de la sonde de marque et du contenu fournis (marque fictive de commerce en ligne), l'agent vérifie d'abord les prérequis
+  (preflight), choisit le modèle « retail », produit un brief puis un document, contrôle le contraste, valide le document jusqu'à PASS
+  (contrat de test, dit explicitement), et s'arrête avant toute écriture dans Mindsay puisque la personne n'a pas dit « Lancer » ni donné
+  d'organisation cible. Le rapport donne le concept en 5 lignes, le tableau marque → réglage et ce qui n'est pas vérifié.
+context:
+  scaffold_script: place-files.sh

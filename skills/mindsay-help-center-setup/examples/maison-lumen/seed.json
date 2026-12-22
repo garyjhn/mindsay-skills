@@ -1,0 +1,14 @@
+{"sections": [
+ {"name": "Commandes et paiement", "articles": [
+  {"title": "Comment suivre ma commande ?", "paragraphs": ["Ouvrez Mon compte, puis Mes commandes.", "Cliquez sur la commande pour voir son état et le numéro de suivi."]},
+  {"title": "Comment modifier mon adresse de livraison ?", "paragraphs": ["Tant que la commande n'est pas expédiée, écrivez au service client avec votre numéro de commande."]}]},
+ {"name": "Livraison", "articles": [
+  {"title": "Quand vais-je être livré ?", "paragraphs": ["Les commandes partent sous deux jours ouvrés.", "Le délai de transport est indiqué à la validation du panier."]}]},
+ {"name": "Retours et remboursements", "articles": [
+  {"title": "Comment retourner un article ?", "paragraphs": ["Demandez un retour depuis Mes commandes, imprimez l'étiquette, puis déposez le colis en point relais."]},
+  {"title": "Quand serai-je remboursé ?", "paragraphs": ["Le remboursement est lancé à la réception du colis, sur le moyen de paiement utilisé."]}]},
+ {"name": "Entretien des produits", "articles": [
+  {"title": "Comment entretenir une bougie ?", "paragraphs": ["Coupez la mèche à 5 mm avant chaque allumage.", "Laissez brûler assez longtemps pour que la cire fonde sur toute la surface."]}]},
+ {"name": "Mon compte", "articles": [
+  {"title": "Comment créer mon compte ?", "paragraphs": ["Cliquez sur Se connecter, puis sur Créer un compte, et suivez les étapes."]}]}
+]}

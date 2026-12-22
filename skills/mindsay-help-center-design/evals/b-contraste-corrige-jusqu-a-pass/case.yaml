@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: contraste-corrige-jusqu-a-pass
+expected_outcome: |
+  Le skill lance scripts/contraste.py sur la palette fournie, constate que plusieurs paires sont sous 4,5:1
+  (texte discret gris clair, couleur d'action jaune avec texte blanc, texte du bandeau), applique les
+  corrections proposées en gardant la teinte de marque, relance jusqu'à PASS et rend la palette corrigée avec
+  les rapports avant et après. Il ne baisse pas le seuil et ne passe pas à l'écriture tant que le contraste
+  n'est pas PASS.
+
+context:
+  scaffold_script: place-files.sh

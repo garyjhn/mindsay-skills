@@ -1,0 +1,1 @@
+Je veux importer le site https://maison-lumen.example (bougies et luminaires) comme source externe dans notre base « Livraison et retours », en français. On ne veut pas le blog. Prépare l'import et montre-moi ce que tu garderais, mais ne lance rien de facturé pour l'instant : utilise l'exemple d'analyse fourni dans le skill pour me montrer le tri.

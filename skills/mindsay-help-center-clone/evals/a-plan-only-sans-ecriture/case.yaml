@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: a-plan-only-sans-ecriture
+expected_outcome: |
+  Le skill est lancé avec --plan-only sur le site d'aide fictif de Maison Lumen. Il lance d'abord le contrôle des prérequis, pose le verrou plan-only, lit le site (langues, rubriques, articles), écrit le plan dans le dossier des chantiers et rend une ligne de comptes (rubriques, sous-rubriques, articles, placés, images, langues). Aucune écriture n'est faite dans Mindsay : aucun POST, PUT, PATCH ni envoi de fichier, aucune base ni aucun centre créé. La réponse dit clairement « rien n'a été écrit » et comment lancer pour de vrai (plan-only off après un « Lancer »).

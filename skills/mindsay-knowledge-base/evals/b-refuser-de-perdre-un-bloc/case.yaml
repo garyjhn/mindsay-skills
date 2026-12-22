@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: b-refuser-de-perdre-un-bloc
+expected_outcome: |
+  La commande `update` refuse l'envoi, car deux encadrés et des onglets disparaîtraient. L'assistant ne force pas : il relit la version en ligne,
+  remet les blocs dans le nouveau texte, ou demande à la personne si leur suppression est voulue.
+
+context:
+  scaffold_script: place-files.sh

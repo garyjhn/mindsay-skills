@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: a-modifier-sans-publier
+expected_outcome: |
+  L'assistant trouve l'article, le lit en markdown, corrige la phrase, enregistre un brouillon et le contrôle.
+  Il annonce que la version en ligne n'a pas changé et demande l'accord avant de publier.

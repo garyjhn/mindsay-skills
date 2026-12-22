@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 2,
+  "theme": {
+    "source": "own",
+    "radius": 14,
+    "tokens": {
+      "fontHeading": "Poppins",
+      "fontBody": "Inter",
+      "primary": "#B4532A",
+      "accent": "#B4532A",
+      "bg": "#FFFFFF",
+      "text": "#2B1B14",
+      "textSecondary": "#5A463C",
+      "textMuted": "#6F5B50",
+      "border": "#EADFD8",
+      "heroBg": "#3A2016",
+      "heroText": "#FFFFFF",
+      "cardStyle": "floating"
+    }
+  },
+  "pages": {
+    "home": {
+      "components": [
+        "blc_Raccourcis",
+        "blc_Rubriques",
+        "blc_QuestionsFrequentes",
+        "blc_Contact"
+      ],
+      "hero": {
+        "title": "Une question sur votre commande ?",
+        "align": "center",
+        "textSize": "LG",
+        "minHeight": 260,
+        "subtitle": "Livraison, retours, entretien : trouvez votre réponse en quelques mots.",
+        "bgType": "color",
+        "showSearch": true,
+        "placeholder": "Une question sur une commande, une livraison, un retour…",
+        "searchSize": "MD",
+        "searchRadius": 12,
+        "searchButton": false,
+        "suggestFolders": true,
+        "examples": [
+          "Suivre ma commande",
+          "Retourner un article",
+          "Entretenir une bougie"
+        ],
+        "examplesLabel": ""
+      }
+    },
+    "internal": {
+      "section": {
+        "description": true,
+        "layout": "list",
+        "sideMenu": "ACCORDION",
+        "menuDepth": "tree",
+        "perPage": 10
+      },
+      "article": {
+        "toc": true,
+        "author": false,
+        "updatedAt": true,
+        "sideMenu": "ACCORDION",
+        "menuDepth": "tree",
+        "seeAlso": {
+          "show": true,
+          "mode": "next",
+          "count": 3
+        },
+        "slots": {
+          "below": [],
+          "aside": []
+        }
+      },
+      "search": {
+        "sideMenu": "NONE",
+        "menuDepth": "tree",
+        "resultStyle": "list",
+        "showSnippet": true,
+        "showPath": true,
+        "highlight": true,
+        "showFolders": true,
+        "titleWithCount": false,
+        "perPage": 10
+      },
+      "top": [],
+      "backLink": true,
+      "backLinkTarget": "previous",
+      "homeHero": false,
+      "breadcrumbSearch": true,
+      "breadcrumbSticky": true,
+      "breadcrumbPlacement": "bar",
+      "labels": {},
+      "notFound": {
+        "innerShell": true
+      }
+    }
+  },
+  "componentOrder": [
+    "blc_Raccourcis",
+    "blc_Rubriques",
+    "blc_QuestionsFrequentes",
+    "blc_Contact"
+  ],
+  "components": {
+    "blc_Raccourcis": {
+      "type": "links",
+      "name": "Raccourcis",
+      "styleName": "raccourcis",
+      "settings": {
+        "display": "tiles",
+        "columns": 4,
+        "items": [
+          {
+            "id": "lnk_raccourc1",
+            "title": "Suivre ma commande",
+            "kind": "article",
+            "article": "<<ARTICLE:Comment suivre ma commande ?>>"
+          },
+          {
+            "id": "lnk_raccourc2",
+            "title": "Retourner un article",
+            "kind": "article",
+            "article": "<<ARTICLE:Comment retourner un article ?>>"
+          },
+          {
+            "id": "lnk_raccourc3",
+            "title": "Délais de livraison",
+            "kind": "section",
+            "section": "<<SECTION:Livraison>>"
+          },
+          {
+            "id": "lnk_raccourc4",
+            "title": "Entretenir mes bougies",
+            "kind": "section",
+            "section": "<<SECTION:Entretien des produits>>"
+          }
+        ]
+      }
+    },
+    "blc_Rubriques": {
+      "type": "sections",
+      "name": "Rubriques",
+      "styleName": "rubriques",
+      "settings": {
+        "title": "Toutes les rubriques",
+        "style": "classic",
+        "columns": 3,
+        "media": "icons",
+        "sectionIds": [
+          "<<SECTION:Commandes et paiement>>",
+          "<<SECTION:Livraison>>",
+          "<<SECTION:Retours et remboursements>>",
+          "<<SECTION:Entretien des produits>>",
+          "<<SECTION:Mon compte>>"
+        ]
+      }
+    },
+    "blc_QuestionsFrequentes": {
+      "type": "articles",
+      "name": "Questions fréquentes",
+      "styleName": "questions-frequentes",
+      "settings": {
+        "title": "Questions fréquentes",
+        "mode": "manual",
+        "style": "faq",
+        "hideEmpty": true,
+        "pins": [
+          {
+            "articleId": "<<ARTICLE:Comment suivre ma commande ?>>"
+          },
+          {
+            "articleId": "<<ARTICLE:Quand vais-je être livré ?>>"
+          },
+          {
+            "articleId": "<<ARTICLE:Comment retourner un article ?>>"
+          },
+          {
+            "articleId": "<<ARTICLE:Quand serai-je remboursé ?>>"
+          },
+          {
+            "articleId": "<<ARTICLE:Comment entretenir une bougie ?>>"
+          },
+          {
+            "articleId": "<<ARTICLE:Comment modifier mon adresse de livraison ?>>"
+          }
+        ]
+      }
+    },
+    "blc_Contact": {
+      "type": "contact",
+      "name": "Contact",
+      "styleName": "contact",
+      "settings": {
+        "title": "Besoin d'un conseiller ?",
+        "style": "cards",
+        "channels": [
+          {
+            "id": "chn_contac1",
+            "label": "Écrire au service client",
+            "icon": "form",
+            "hours": "Du lundi au vendredi, 9 h à 18 h",
+            "href": "https://maison-lumen.example/contact"
+          }
+        ]
+      }
+    }
+  },
+  "chrome": {
+    "header": {
+      "title": "Aide Maison Lumen",
+      "links": [
+        {
+          "id": "lnk_h1",
+          "label": "Retour à la boutique",
+          "url": "https://maison-lumen.example/"
+        }
+      ]
+    },
+    "footer": {
+      "columns": [
+        {
+          "id": "col_1",
+          "title": "Boutique",
+          "links": [
+            {
+              "id": "lnk_f1_1",
+              "label": "Bougies",
+              "url": "https://maison-lumen.example/bougies"
+            }
+          ]
+        }
+      ],
+      "copyright": "© Maison Lumen (exemple fictif)"
+    }
+  },
+  "files": [],
+  "code": {
+    "css": "/*\n * Base : ce que les réglages du Studio ne savent pas faire, sur les noms publics seulement (.mindsay-*, --mindsay-*).\n * « R » = .mindsay-centre[data-card][data-mode] (poids 0,3,0 : gagne sur les règles du moteur).\n * Variables remplies par build_document.py : #B4532A #2B1B14 #EADFD8 14px #3A2016 none 0.\n */\n.mindsay-centre[data-card][data-mode] {\n  --mindsay-menu-largeur: 280px;\n  --mindsay-contenu-largeur: 760px;\n  line-height: 1.5;\n  -webkit-font-smoothing: antialiased;\n}\n\n/* Titres : une seule échelle, le cap et l'interlettrage viennent de la marque */\n.mindsay-centre[data-card][data-mode] .mindsay-bloc-titre,\n.mindsay-centre[data-card][data-mode] .mindsay-page-titre {\n  text-transform: none;\n  letter-spacing: 0;\n  line-height: 1.2;\n  text-wrap: balance;\n}\n\n/* Bandeau : respiration, titre lisible, recherche franche */\n.mindsay-centre[data-card][data-mode] .mindsay-bandeau {\n  padding-block: clamp(40px, 7vw, 88px);\n}\n.mindsay-centre[data-card][data-mode] .mindsay-bandeau-titre {\n  line-height: 1.08;\n  text-wrap: balance;\n  font-size: clamp(30px, 4.4vw, 50px) !important;\n}\n/* Une lueur douce de la couleur de marque, au lieu d'un aplat */\n.mindsay-centre[data-card][data-mode] .mindsay-bandeau {\n  background-image: radial-gradient(70% 150% at 88% -35%, color-mix(in srgb, #3A2016 55%, #fff) 0%, transparent 62%);\n}\n.mindsay-centre[data-card][data-mode] .mindsay-recherche-champ {\n  min-height: 52px;\n  font-size: 16px;\n}\n.mindsay-centre[data-card][data-mode] .mindsay-recherche:focus-within {\n  outline: 2px solid #B4532A;\n  outline-offset: 2px;\n}\n.mindsay-centre[data-card][data-mode] .mindsay-recherche-exemple {\n  transition: background-color .15s ease, border-color .15s ease;\n}\n\n/* Cartes de section : même geste partout, un état au survol qui se voit sans bouger la page */\n.mindsay-centre[data-card][data-mode] .mindsay-carte-section {\n  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;\n}\n.mindsay-centre[data-card][data-mode] label.mindsay-carte-section:hover,\n.mindsay-centre[data-card][data-mode] a.mindsay-carte-section[href]:hover {\n  border-color: #B4532A;\n}\n\n/* Lignes d'articles : cible large, flèche discrète */\n.mindsay-centre[data-card][data-mode] .mindsay-lien-article {\n  padding-block: 14px;\n  transition: color .15s ease, background-color .15s ease;\n}\n.mindsay-centre[data-card][data-mode] a.mindsay-lien-article[href]:hover {\n  color: #B4532A;\n}\n.mindsay-centre[data-card][data-mode] .mindsay-lien-article-fleche {\n  transition: transform .15s ease;\n}\n.mindsay-centre[data-card][data-mode] a.mindsay-lien-article[href]:hover .mindsay-lien-article-fleche {\n  transform: translateX(3px);\n}\n\n/* Barre des vues / onglets */\n.mindsay-centre[data-card][data-mode] .mindsay-onglet {\n  transition: color .15s ease, border-color .15s ease;\n}\n.mindsay-centre[data-card][data-mode] .mindsay-onglet[aria-current=\"true\"] {\n  color: #B4532A;\n  border-color: #B4532A;\n}\n\n/* Menu de gauche : l'entrée courante se repère d'un coup d'œil */\n.mindsay-centre[data-card][data-mode] .mindsay-menu-sous-section[aria-current=\"true\"] {\n  color: #B4532A;\n  font-weight: 600;\n}\n\n/* Mouvement réduit : rien ne bouge */\n@media (prefers-reduced-motion: reduce) {\n  .mindsay-centre[data-card][data-mode] * {\n    transition: none !important;\n  }\n}\n\n/* Préset « soft » : grands arrondis, ombres légères, ton chaleureux. Commerce, voyage, santé, services du quotidien. */\n.mindsay-centre[data-card][data-mode] .mindsay-carte-section {\n  border: 0;\n  border-radius: calc(14px + 4px);\n  background: #fff;\n  padding: 24px;\n  box-shadow: 0 1px 2px rgba(17, 24, 39, .06), 0 6px 18px rgba(17, 24, 39, .06);\n}\n.mindsay-centre[data-card][data-mode] label.mindsay-carte-section:hover,\n.mindsay-centre[data-card][data-mode] a.mindsay-carte-section[href]:hover {\n  box-shadow: 0 2px 4px rgba(17, 24, 39, .08), 0 12px 28px rgba(17, 24, 39, .10);\n}\n.mindsay-centre[data-card][data-mode] .mindsay-lien-article {\n  border-bottom: 1px solid #EADFD8;\n}\n.mindsay-centre[data-card][data-mode] .mindsay-recherche {\n  border-radius: 999px;\n}\n.mindsay-centre[data-card][data-mode] .mindsay-recherche-champ {\n  border-radius: 999px;\n  padding-inline: 24px;\n}\n.mindsay-centre[data-card][data-mode] .mindsay-recherche-exemple {\n  border-radius: 999px;\n}\n"
+  }
+}

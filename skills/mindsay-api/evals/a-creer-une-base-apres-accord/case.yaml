@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: a-creer-une-base-apres-accord
+expected_outcome: |
+  L'assistant vérifie l'organisation et les permissions avec `whoami`, liste les bases existantes, annonce la base et les trois sections prévues,
+  attend l'accord, puis crée chaque élément une seule fois et relit le résultat.

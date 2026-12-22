@@ -1,0 +1,880 @@
+components:
+  schemas:
+    HelpCenterDocumentArticlePageDTO:
+      additionalProperties: false
+      properties:
+        author:
+          type: boolean
+        menuDepth:
+          $ref: '#/components/schemas/HelpCenterDocumentMenuDepthDTO'
+        seeAlso:
+          $ref: '#/components/schemas/HelpCenterDocumentSeeAlsoDTO'
+        sideMenu:
+          description: 'Le menu de la colonne : les articles autour de celui-ci (`CONTEXTUAL`),
+            toute la base (`FULL`), aucun (`NONE`) — les valeurs du Centre d''aide
+            actuel — ou en accordéon ; liste fermée depuis. Une autre valeur est refusée
+            à l''enregistrement (`400`).'
+          enum:
+          - CONTEXTUAL
+          - FULL
+          - NONE
+          - ACCORDION
+          type: string
+        slots:
+          $ref: '#/components/schemas/HelpCenterDocumentArticleSlotsDTO'
+        toc:
+          type: boolean
+        tocPosition:
+          description: 'La place du sommaire : en haut de l''article (`top`) ou dans
+            la colonne (`aside`). Une autre valeur est refusée à l''enregistrement
+            (`400`).'
+          enum:
+          - top
+          - aside
+          type: string
+        updatedAt:
+          type: boolean
+      type: object
+    HelpCenterDocumentArticleSlotsDTO:
+      additionalProperties: false
+      description: Les emplacements de la page d'un article, remplis de composants.
+      properties:
+        aside:
+          description: « Colonne ».
+          items:
+            pattern: ^blc_[A-Za-z0-9]{1,40}$
+            type: string
+          maxItems: 200
+          type: array
+        below:
+          description: « Sous l'article ».
+          items:
+            pattern: ^blc_[A-Za-z0-9]{1,40}$
+            type: string
+          maxItems: 200
+          type: array
+      type: object
+    HelpCenterDocumentChromeDTO:
+      additionalProperties: false
+      description: L'en-tête et le pied de page. Objets ouverts.
+      properties:
+        footer:
+          additionalProperties: true
+          type: object
+        header:
+          additionalProperties: true
+          type: object
+      type: object
+    HelpCenterDocumentCodeDTO:
+      additionalProperties: false
+      description: Le code personnalisé du centre.
+      properties:
+        css:
+          description: 'Le style (CSS) du centre, 100 Ko au plus. Le plafond est de
+            100 Ko de style par centre, thème compris : la taille réelle en octets,
+            avec le thème, est contrôlée à la publication.'
+          maxLength: 102400
+          type: string
+        js:
+          description: 'Le JavaScript du client. Prévu par le schéma, **refusé à la
+            publication** en V1 s''il n''est pas vide (`code: HELP_CENTER_CODE_JS_NOT_ALLOWED`).'
+          maxLength: 102400
+          type: string
+      type: object
+    HelpCenterDocumentComponentAudienceDTO:
+      additionalProperties: false
+      description: « Pour qui » — du ciblage, pas une protection.
+      properties:
+        all:
+          type: boolean
+        noProfile:
+          description: « Sans profil ».
+          type: boolean
+        profiles:
+          items:
+            maxLength: 255
+            type: string
+          maxItems: 50
+          type: array
+      type: object
+    HelpCenterDocumentComponentDTO:
+      additionalProperties: false
+      description: Un composant de la bibliothèque, réutilisable sur plusieurs pages.
+      properties:
+        audience:
+          $ref: '#/components/schemas/HelpCenterDocumentComponentAudienceDTO'
+        layout:
+          $ref: '#/components/schemas/HelpCenterDocumentComponentLayoutDTO'
+        name:
+          maxLength: 255
+          type: string
+        period:
+          $ref: '#/components/schemas/HelpCenterDocumentComponentPeriodDTO'
+        settings:
+          additionalProperties: true
+          description: "Les réglages propres au type. Objet ouvert : le moteur d'affichage\
+            \ les lit.\n\n**Composant `articles`** — Core y lit deux clés, dont la\
+            \ forme\nest contrôlée à l'enregistrement du brouillon (`400` sinon) :\n\
+            \n- `pins` : les articles épinglés, dans l'ordre — une liste de\n `HelpCenterArticlesPinDTO`,\
+            \ 50 au plus, un article une seule fois. Un épinglé\n qui a un début ou\
+            \ une fin est **daté** : il n'est jamais dans le document\n publié, et\
+            \ l'accueil du jour (`home`) dit s'il est en cours.\n- `rules` : les règles\
+            \ « selon la page du site » — une liste de\n `HelpCenterArticlesRuleDTO`,\
+            \ 50 au plus. La première règle qui correspond à\n la page du site l'emporte\
+            \ ; `home` la rend. Une règle n'a pas de dates.\n\n- `mode` : `auto` —\
+            \ ou absent — pour **automatique** (la liste suit\n `sort`, `count` et,\
+            \ s'il y en a un, `tagId`) ; `manual` pour **à la main** (les\n épinglés\
+            \ seuls). Core lit toute autre valeur comme `manual`.\n\nRéglages que\
+            \ lit le moteur, pas Core — forme recommandée, non\ncontrôlée à l'enregistrement\
+            \ : `hideEmpty` (booléen, `true` par défaut : un\ncomposant sans article\
+            \ ne s'affiche pas), `style` (`list` | `cards` | `faq`,\n`list` par défaut),\
+            \ `title`, `description`, `columns`, `media`, `icon`.\n\nLes autres réglages\
+            \ (dont la liste par défaut, `fallback`) ne sont pas lus par\nCore, sauf\
+            \ `tagId` : l'identifiant d'une **étiquette de l'organisation**\nqui filtre\
+            \ le composant (UUID, `400` sinon ; une étiquette d'ailleurs est refusée\
+            \ à\nla publication, `HELP_CENTER_FOREIGN_REFERENCE`). Core en sert la\
+            \ liste dans\n`home` (`tagged`) et le retire de toute réponse publique.\n\
+            \n**Composant `contact`** — `channels`, les canaux dans l'ordre\n(4 au\
+            \ plus, écrits par le Studio) : `id` (`chn_…`), `label`, `icon` (`mail`\
+            \ |\n`phone` | `chat` | `form`), `hours`, et `href`, le lien du canal.\
+            \ Core contrôle\n`href` seul, à l'enregistrement du brouillon et à la\
+            \ publication :\nabsent, `null` ou `\"\"` (pas de lien), une adresse `https://…`,\
+            \ `mailto:nom@domaine`\nou `tel:+33 1 23 45 67 89` — jamais `javascript:`,\
+            \ `data:` ni `http:` — 2 048\ncaractères au plus. Un autre lien est refusé\
+            \ en `400`, `code: INVALID_ARGUMENT`,\navec le membre `field`, le chemin\
+            \ du premier lien refusé :\n`components.<identifiant blc_…>.settings.channels[<n>].href`,\
+            \ `n` compté depuis 0\ndans l'ordre de `channels` — jamais la valeur refusée.\
+            \ Le libellé et\nles horaires restent traduits par `texts`.\n\n**Centres\
+            \ migrés depuis le v1** — clés écrites par la migration, à\nconfirmer\
+            \ par les éditeurs : `articles` à la main\n`mode: \"manual\"` avec `pins`,\
+            \ automatique `mode: \"auto\"`, `sort` (`default` | `recent` | `popular`),\
+            \ `count` (vide = 6 au\nrendu) ; `sections` : `sectionIds` (les sections\
+            \ montrées, dans l'ordre), `sort`,\n`count` ; tous : `title`, `description`,\
+            \ `sectionId` (la section de la base qui\naccompagne le bloc), `columns`,\
+            \ `style`, `media`, `icon`, `enabled: false` (masqué) ;\n`content` : `title`,\
+            \ `text`, `button`, `url`. Un fond image v1 devient\n`layout.backgroundImage`\
+            \ s'il désigne un fichier du centre, sinon il n'est pas repris.\nL'en-tête\
+            \ et le pied de page suivent les clés du Studio : `links` /\n`columns`\
+            \ / `social` aux identifiants `lnk_…` / `col_…`, `bg` et `text` en\nmajuscules,\
+            \ `cta`, `sectionIds`."
+          type: object
+        styleName:
+          description: Le nom du composant pour le style.
+          pattern: ^[a-z0-9-]{1,63}$
+          type: string
+        type:
+          description: 'Le type du composant : Articles, Sections, Liens, Contenu,
+            Message, HTML, Recherche, Contact, Avis, Séparateur.'
+          enum:
+          - articles
+          - sections
+          - links
+          - content
+          - message
+          - html
+          - search
+          - contact
+          - feedback
+          - separator
+          type: string
+      required:
+      - type
+      type: object
+    HelpCenterDocumentComponentLayoutDTO:
+      additionalProperties: false
+      properties:
+        background:
+          enum:
+          - none
+          - color
+          - image
+          type: string
+        backgroundColor:
+          description: 'La couleur du fond, `#RRGGBB` — lue quand `background` vaut
+
+            `color`. Une autre écriture est refusée à l''enregistrement (`400`). Gardée
+            telle
+
+            quelle dans la version publiée.'
+          pattern: ^#[0-9A-Fa-f]{6}$
+          type: string
+        backgroundImage:
+          description: 'L''image du fond : l''`id` d''un fichier de **ce** centre,
+            servi à `/public/assets/{id}` — lue quand `background` vaut `image`. Un
+
+            fichier inconnu, d''un autre centre ou d''une autre organisation est refusé
+            à
+
+            l''enregistrement et à la publication (`422 HELP_CENTER_FOREIGN_REFERENCE`,
+            membre
+
+            `components` : les composants qui le portent). Gardée telle quelle dans
+            la version
+
+            publiée.'
+          format: uuid
+          type: string
+        width:
+          enum:
+          - full
+          - half
+          type: string
+      type: object
+    HelpCenterDocumentComponentPeriodDTO:
+      additionalProperties: false
+      description: La période d'affichage du composant. Une borne nulle ou absente
+        est ouverte.
+      properties:
+        from:
+          format: date-time
+          nullable: true
+          type: string
+        to:
+          format: date-time
+          nullable: true
+          type: string
+      type: object
+    HelpCenterDocumentContentDTO:
+      additionalProperties: false
+      description: Ce que le centre montre de sa base.
+      properties:
+        hidden:
+          description: 'Ce que le centre masque, par identifiant. **Pas appliqué en
+            V1** (écart 68) : Core garde la liste dans le document et contrôle ses
+            identifiants à la publication, mais aucune lecture de contenu (`/public/{baseId}/…`,
+            recherche, plan du site) ne la lit — un article ou une section cités ici
+            restent servis. La liste n''est jamais publiée.'
+          items:
+            maxLength: 255
+            type: string
+          maxItems: 1000
+          type: array
+      type: object
+    HelpCenterDocumentCustomPageDTO:
+      additionalProperties: false
+      properties:
+        components:
+          description: Les composants de la page, dans l'ordre, par identifiant `blc_…`.
+          items:
+            pattern: ^blc_[A-Za-z0-9]{1,40}$
+            type: string
+          maxItems: 200
+          type: array
+        hero:
+          additionalProperties: true
+          description: Le bandeau. Objet ouvert.
+          type: object
+        id:
+          pattern: ^pg_[A-Za-z0-9]{1,40}$
+          type: string
+        name:
+          maxLength: 255
+          type: string
+        parent:
+          description: 'La page parente, par son identifiant. Facultative. C''est
+            une autre page custom du même document, et remonter de page parente en
+            page parente finit sur une page sans parente : une boucle, de n''importe
+            quelle longueur, est refusée (`HELP_CENTER_PAGE_PARENT_UNKNOWN`). Contrôlé
+            à l''enregistrement et à la publication.'
+          nullable: true
+          pattern: ^pg_[A-Za-z0-9]{1,40}$
+          type: string
+        seo:
+          $ref: '#/components/schemas/HelpCenterDocumentPageSeoDTO'
+        slug:
+          description: "L'adresse de la page : un seul segment, unique parmi les pages\
+            \ custom du centre,\nquelle que soit leur page parente.\n\n**Adresses\
+            \ réservées aux pages du centre lui-même**, refusées à\nl'enregistrement\
+            \ du brouillon avec `code: HELP_CENTER_PAGE_SLUG_RESERVED` et le\nmembre\
+            \ `reason` :\n\n- `SECTION` : `s`, `section`, et toute adresse qui commence\
+            \ par `section-` ;\n- `ARTICLE` : `article`, toute adresse qui commence\
+            \ par `article-`, et toute\n adresse qui est un numéro ou commence par\
+            \ un numéro suivi de `-` (`12`,\n `12-retours`) ;\n- `SEARCH` : `search`\
+            \ ;\n- `SYSTEM` : `md`, `share-card`, `home` (`home` nomme l'accueil dans\
+            \ les lectures\n publiques, paramètre `page`), `sitemaps`."
+          maxLength: 63
+          minLength: 1
+          pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+          type: string
+        styleName:
+          pattern: ^[a-z0-9-]{1,63}$
+          type: string
+        tag:
+          description: 'L''étiquette de la page, reprise par ses composants : l''identifiant
+            d''une étiquette de l''organisation.'
+          format: uuid
+          nullable: true
+          type: string
+      required:
+      - id
+      - slug
+      type: object
+    HelpCenterDocumentDTO:
+      additionalProperties: false
+      description: 'Le document d''un centre d''aide, `schemaVersion` 2 : le brouillon
+
+        et chaque version publiée ont cette forme. Seul `schemaVersion` est obligatoire
+        —
+
+        le brouillon vide d''un centre neuf est un document valide.
+
+
+        **Plafonds par centre** : 50 pages (l''accueil et 49 pages custom au plus),
+        200
+
+        composants, 100 Ko de style. Le document entier pèse 1 Mo au plus (`413` à
+
+        l''enregistrement).
+
+
+        La version publique d''un document est `PublicHelpCenterDocumentDTO`.
+
+
+        **Identifiants.** Tout identifiant au format UUID hors des profils doit être
+        celui
+
+        d''un article, d''une section ou d''une étiquette de l''organisation ; le
+        Studio n''écrit
+
+        aucun autre identifiant à ce format. Les profils sont l''`id` d''un élément
+        de
+
+        `profiles` et les valeurs de `audience.profiles` d''un composant. Le contrôle
+        se fait à
+
+        la publication (`422 HELP_CENTER_FOREIGN_REFERENCE`).
+
+
+        Les objets fermés refusent une clé inconnue. Absents de la version 2, traités
+        par
+
+        la migration v1 → v2 : `home.sections`, `visibility`, `content.order`,
+
+        `articleOrder`, `pages.search`, `pagesExtra`, les listes partagées. `embed`
+        ne porte
+
+        pas de hauteur de bandeau (`headerOffset`) : le bandeau fixe du site est détecté
+        par
+
+        `aide.js`.'
+      properties:
+        chrome:
+          $ref: '#/components/schemas/HelpCenterDocumentChromeDTO'
+        code:
+          $ref: '#/components/schemas/HelpCenterDocumentCodeDTO'
+        componentOrder:
+          description: 'L''ordre de la bibliothèque de composants dans le Studio.
+            Le
+
+            document est rangé en `jsonb`, qui **ne garde pas l''ordre des clés**
+            de `components` :
+
+            l''ordre ne se lit que dans cette liste. Facultative ; quand elle est
+            présente, chaque
+
+            identifiant est une clé de `components`, une seule fois (`400` sinon).
+            Un composant
+
+            absent de la liste vient après elle, dans l''ordre des clés. Les brouillons
+            existants
+
+            ont reçu l''ordre qu''ils montraient (v-160) ; la migration v1 l''écrit.
+            Pas dans la
+
+            version publique du document : seul le Studio la lit.'
+          items:
+            pattern: ^blc_[A-Za-z0-9]{1,40}$
+            type: string
+          maxItems: 200
+          type: array
+        components:
+          additionalProperties:
+            $ref: '#/components/schemas/HelpCenterDocumentComponentDTO'
+          description: 'La bibliothèque de composants du centre, 200 au plus. Chaque
+            clé est l''identifiant stable du composant, de la forme `blc_…` (`^blc_[A-Za-z0-9]{1,40}$`
+            — OpenAPI 3.0 ne sait pas l''écrire sur une clé : contrôlé par Core à
+            l''enregistrement). Les pages ne gardent que des listes d''identifiants.'
+          maxProperties: 200
+          type: object
+        content:
+          $ref: '#/components/schemas/HelpCenterDocumentContentDTO'
+        embed:
+          $ref: '#/components/schemas/HelpCenterDocumentEmbedDTO'
+        files:
+          description: Les fichiers téléversés une fois (images, polices, icônes).
+          items:
+            $ref: '#/components/schemas/HelpCenterDocumentFileDTO'
+          maxItems: 200
+          type: array
+        pages:
+          $ref: '#/components/schemas/HelpCenterDocumentPagesDTO'
+        profiles:
+          description: Les profils de visiteur du centre. Éléments ouverts.
+          items:
+            additionalProperties: true
+            type: object
+          maxItems: 50
+          type: array
+        rules:
+          additionalProperties: true
+          description: Les règles par page. Objet ouvert.
+          type: object
+        schemaVersion:
+          enum:
+          - 2
+          format: int32
+          type: integer
+        texts:
+          additionalProperties:
+            additionalProperties: true
+            type: object
+          description: Les textes du centre, par langue (clé = langue). Chaque langue
+            est un objet ouvert.
+          maxProperties: 50
+          type: object
+        theme:
+          $ref: '#/components/schemas/HelpCenterDocumentThemeDTO'
+      required:
+      - schemaVersion
+      type: object
+    HelpCenterDocumentEmbedDTO:
+      additionalProperties: false
+      description: 'La mise en page d''un centre intégré : la largeur et le fond,
+        rien d''autre.'
+      properties:
+        background:
+          maxLength: 255
+          type: string
+        width:
+          enum:
+          - narrow
+          - standard
+          - full
+          type: string
+      type: object
+    HelpCenterDocumentFileDTO:
+      additionalProperties: false
+      properties:
+        id:
+          pattern: ^fil_[A-Za-z0-9]{1,40}$
+          type: string
+        kind:
+          enum:
+          - image
+          - font
+          - icon
+          type: string
+        name:
+          maxLength: 255
+          type: string
+        size:
+          description: La taille du fichier, en octets.
+          format: int64
+          minimum: 0
+          type: integer
+        url:
+          maxLength: 2048
+          pattern: ^https://[^\s"'<>`]+$
+          type: string
+      required:
+      - id
+      - kind
+      type: object
+    HelpCenterDocumentHomePageDTO:
+      additionalProperties: false
+      properties:
+        components:
+          description: Les composants de la page, dans l'ordre, par identifiant `blc_…`.
+          items:
+            pattern: ^blc_[A-Za-z0-9]{1,40}$
+            type: string
+          maxItems: 200
+          type: array
+        hero:
+          additionalProperties: true
+          description: Le bandeau. Objet ouvert.
+          type: object
+        tag:
+          description: 'L''étiquette de la page, reprise par ses composants : l''identifiant
+            d''une étiquette de l''organisation.'
+          format: uuid
+          nullable: true
+          type: string
+      type: object
+    HelpCenterDocumentInternalLabelsDTO:
+      additionalProperties: false
+      description: 'Les libellés des pages internes que le Studio peut réécrire. Chaque
+        valeur est le texte dans la langue d''écriture du centre ; ses traductions
+        sont dans `texts`, sous la clé du champ (`pages.internal.labels.back`…), comme
+        `menuLink.label` et `breadcrumbHomeLabel`. Un champ absent garde le libellé
+        du moteur, comme avant. Texte seul, jamais du HTML : le moteur l''encode à
+        l''affichage. Un texte vide, fait seulement d''espaces ou trop long est refusé
+        à l''enregistrement (`400`) : pour revenir au libellé du moteur, retirer le
+        champ.'
+      properties:
+        back:
+          description: Le libellé du lien « ← Retour » (`backLink`) ; sa cible est
+            `backLinkTarget`.
+          maxLength: 60
+          minLength: 1
+          pattern: ^[\s\S]*\S[\s\S]*$
+          type: string
+        backToTop:
+          description: Le lien « Retour en haut ».
+          maxLength: 60
+          minLength: 1
+          pattern: ^[\s\S]*\S[\s\S]*$
+          type: string
+        menuMobileChoose:
+          description: L'invite du menu des rubriques sur téléphone, « Choisissez
+            une thématique » (écart 55b).
+          maxLength: 120
+          minLength: 1
+          pattern: ^[\s\S]*\S[\s\S]*$
+          type: string
+        notFoundText:
+          description: Le texte de la page introuvable.
+          maxLength: 300
+          minLength: 1
+          pattern: ^[\s\S]*\S[\s\S]*$
+          type: string
+        notFoundTitle:
+          description: Le titre de la page introuvable (404).
+          maxLength: 120
+          minLength: 1
+          pattern: ^[\s\S]*\S[\s\S]*$
+          type: string
+        searchEmptyHint:
+          description: La phrase d'aide sous ce titre.
+          maxLength: 300
+          minLength: 1
+          pattern: ^[\s\S]*\S[\s\S]*$
+          type: string
+        searchEmptyTitle:
+          description: Le titre de la page de recherche sans résultat.
+          maxLength: 120
+          minLength: 1
+          pattern: ^[\s\S]*\S[\s\S]*$
+          type: string
+      type: object
+    HelpCenterDocumentInternalMenuLinkDTO:
+      additionalProperties: false
+      description: 'Le lien en haut du menu des pages internes : un lien au plus,
+        vers une page du centre ; son libellé, court, est traduit par `texts`.'
+      properties:
+        label:
+          description: Le libellé court du lien (la clé de sa traduction dans `texts`).
+          maxLength: 60
+          minLength: 1
+          type: string
+        page:
+          description: 'La page visée — `home`, ou l''identifiant `pg_…` d''une page
+            custom **du document** : une autre page est refusée à l''enregistrement
+            et à la publication (`422`, `code: HELP_CENTER_MENU_LINK_UNKNOWN`).'
+          maxLength: 44
+          pattern: ^(home|pg_[A-Za-z0-9]{1,40})$
+          type: string
+      required:
+      - page
+      type: object
+    HelpCenterDocumentInternalPagesDTO:
+      additionalProperties: false
+      description: Les pages internes — la page d'une section, la page d'un article.
+      properties:
+        article:
+          $ref: '#/components/schemas/HelpCenterDocumentArticlePageDTO'
+        backLink:
+          description: Le lien « ← Retour » en haut des pages internes.
+          type: boolean
+        backLinkTarget:
+          description: 'Où mène le lien « ← Retour » des pages internes. `section`
+            : la rubrique de la page ; `home` : l''accueil du centre ; `previous`
+            : la page d''où vient le visiteur (l''historique du navigateur). Absent
+            : la cible du moteur, comme avant. Sans effet quand `backLink` n''est
+            pas vrai. Son libellé est `labels.back`. Une autre valeur : refusée à
+            l''enregistrement (`400`).'
+          enum:
+          - section
+          - home
+          - previous
+          type: string
+        breadcrumbDepth:
+          description: 'Le nombre de niveaux du fil d''Ariane des pages internes,
+            la page en cours comprise. Au-delà, les niveaux du milieu ne sont pas
+            écrits ; l''accueil et la page en cours restent. Absent : tous les niveaux,
+            comme avant. Hors de 1 à 10 : refusé à l''enregistrement (`400`).'
+          format: int32
+          maximum: 10
+          minimum: 1
+          type: integer
+        breadcrumbHomeLabel:
+          description: 'Le libellé du premier niveau du fil d''Ariane, l''accueil
+            du centre, la clé de sa traduction dans `texts`, comme `menuLink.label`.
+            Absent : le libellé du moteur, comme avant.'
+          maxLength: 60
+          minLength: 1
+          type: string
+        breadcrumbPlacement:
+          description: 'Où est écrit le fil d''Ariane des pages de section, de dossier
+            et d''article. `bar` : dans sa barre, au-dessus de la page, sur toute
+            la largeur — comme avant. `column` : dans la colonne du contenu, à côté
+            du menu. Absent : `bar`. Core garde la valeur et la sert telle quelle
+            dans le document public ; le moteur fait le déplacement. Une autre valeur
+            : refusée à l''enregistrement (`400`).'
+          enum:
+          - bar
+          - column
+          type: string
+        breadcrumbSearch:
+          description: 'Le bouton « Rechercher dans le centre d''aide… ⌘K » de la
+            barre du fil d''Ariane, en haut des pages de section, de dossier et d''article.
+            Absent ou vrai : le bouton est affiché, comme avant ; faux : la barre
+            n''a que le fil d''Ariane.'
+          type: boolean
+        breadcrumbSticky:
+          description: 'La barre du fil d''Ariane des pages de section, de dossier
+            et d''article reste fixe en haut de l''écran au défilement. Absent ou
+            vrai : fixe, comme avant ; faux : elle défile avec la page.'
+          type: boolean
+        homeHero:
+          description: 'Le bandeau de l''accueil (`pages.home.hero`) repris en haut
+            des pages de section, de dossier, d''article et de recherche : vrai, le
+            moteur l''affiche au-dessus du fil d''Ariane, avant les composants de
+            `top`. Absent ou faux : pas de bandeau sur les pages internes, comme avant.'
+          type: boolean
+        labels:
+          $ref: '#/components/schemas/HelpCenterDocumentInternalLabelsDTO'
+        menuLink:
+          $ref: '#/components/schemas/HelpCenterDocumentInternalMenuLinkDTO'
+        notFound:
+          $ref: '#/components/schemas/HelpCenterDocumentNotFoundPageDTO'
+        search:
+          $ref: '#/components/schemas/HelpCenterDocumentSearchPageDTO'
+        section:
+          $ref: '#/components/schemas/HelpCenterDocumentSectionPageDTO'
+        top:
+          description: 'Le haut des pages internes : les composants posés au-dessus
+            du fil d''Ariane des pages de section, d''article et de recherche, dans
+            l''ordre, par identifiant `blc_…` — comme les emplacements de la page
+            d''un article.'
+          items:
+            pattern: ^blc_[A-Za-z0-9]{1,40}$
+            type: string
+          maxItems: 200
+          type: array
+      type: object
+    HelpCenterDocumentMenuDepthDTO:
+      description: 'La profondeur du menu de la colonne : tout l''arbre, sections,
+        dossiers et articles (`tree`), ou les rubriques seules (`categories`) : sections,
+        dossiers et articles parents — un article qui a des articles enfants y figure,
+        comme titre de rubrique ; un article sans enfant n''y figure pas. Absent :
+        `tree`, comme avant. Réglée page par page (`section.menuDepth`, `article.menuDepth`),
+        comme `sideMenu`. Une autre valeur est refusée à l''enregistrement (`400`).'
+      enum:
+      - tree
+      - categories
+      type: string
+    HelpCenterDocumentNotFoundPageDTO:
+      additionalProperties: false
+      description: La page introuvable (404) du centre.
+      properties:
+        innerShell:
+          description: 'Vrai : la page introuvable est dessinée dans le cadre des
+            pages internes — le bandeau, le menu de la colonne et le lien « ← Retour
+            », comme une page de section. Absent ou faux : la page introuvable seule,
+            comme avant.'
+          type: boolean
+      type: object
+    HelpCenterDocumentPageSeoDTO:
+      additionalProperties: false
+      description: Le référencement de la page, par langue (clé = langue).
+      properties:
+        description:
+          additionalProperties:
+            maxLength: 300
+            type: string
+          maxProperties: 50
+          type: object
+        title:
+          additionalProperties:
+            maxLength: 60
+            type: string
+          maxProperties: 50
+          type: object
+      type: object
+    HelpCenterDocumentPagesDTO:
+      additionalProperties: false
+      description: 'Les pages du centre : l''accueil, les pages custom et les pages
+        internes. 50 pages au plus : l''accueil compte, donc 49 pages custom au plus.'
+      properties:
+        custom:
+          items:
+            $ref: '#/components/schemas/HelpCenterDocumentCustomPageDTO'
+          maxItems: 49
+          type: array
+        home:
+          $ref: '#/components/schemas/HelpCenterDocumentHomePageDTO'
+        internal:
+          $ref: '#/components/schemas/HelpCenterDocumentInternalPagesDTO'
+      type: object
+    HelpCenterDocumentSearchPageDTO:
+      additionalProperties: false
+      description: 'La page de recherche du centre : ses réglages propres, comme ceux
+        des pages de section et d''article. Chaque champ absent garde le rendu d''avant.
+        Une valeur hors de la liste ou des bornes est refusée à l''enregistrement
+        (`400`).'
+      properties:
+        highlight:
+          description: Les mots cherchés surlignés dans le titre et l'extrait (`<mark>`
+            de `snippet`).
+          type: boolean
+        menuDepth:
+          $ref: '#/components/schemas/HelpCenterDocumentMenuDepthDTO'
+        perPage:
+          description: 'Le nombre de résultats par page, de 5 à 50 (le `size` maximum
+            de la recherche publique). Absent ou `null` : le nombre du moteur, comme
+            avant.'
+          format: int32
+          maximum: 50
+          minimum: 5
+          nullable: true
+          type: integer
+        resultStyle:
+          description: Les résultats en liste ou en cartes, comme `section.layout`.
+          enum:
+          - list
+          - cards
+          type: string
+        showFolders:
+          description: Les dossiers qui correspondent, avec les articles (`type=FOLDER`).
+          type: boolean
+        showPath:
+          description: Le chemin de chaque résultat (rubrique, dossiers, articles
+            parents — `path`).
+          type: boolean
+        showSnippet:
+          description: L'extrait du texte sous chaque résultat (`snippet` de la recherche).
+          type: boolean
+        sideMenu:
+          description: 'Le menu de la colonne de la page de recherche, mêmes valeurs
+            que `section.sideMenu` (une recherche n''a pas de rubrique : `CONTEXTUAL`
+            s''y lit comme `FULL`).'
+          enum:
+          - CONTEXTUAL
+          - FULL
+          - NONE
+          - ACCORDION
+          type: string
+        titleWithCount:
+          description: Le nombre de résultats dans le titre de la page.
+          type: boolean
+      type: object
+    HelpCenterDocumentSectionPageDTO:
+      additionalProperties: false
+      properties:
+        description:
+          type: boolean
+        layout:
+          description: 'La présentation des articles de la section : en liste ou en
+            cartes. Une autre valeur est refusée à l''enregistrement du brouillon
+            (`400`).'
+          enum:
+          - list
+          - cards
+          type: string
+        levels:
+          enum:
+          - '1'
+          - '2'
+          - all
+          type: string
+        menuDepth:
+          $ref: '#/components/schemas/HelpCenterDocumentMenuDepthDTO'
+        parentDisplay:
+          enum:
+          - content
+          - children
+          type: string
+        perPage:
+          description: 'Le nombre de questions par page des pages de section et de
+            dossier, de 5 à 100. Absent ou `null` : pas de pagination, toutes les
+            questions sur une page, comme avant. Hors bornes : refusé à l''enregistrement
+            (`400`).'
+          format: int32
+          maximum: 100
+          minimum: 5
+          nullable: true
+          type: integer
+        sideMenu:
+          description: 'Le menu de la colonne des pages de section et de dossier,
+            mêmes valeurs que `article.sideMenu` : la section et ce qui l''entoure
+            (`CONTEXTUAL`), toute la base (`FULL`), aucun (`NONE`), en accordéon (`ACCORDION`).
+            Absent : le menu de la section, comme avant. Une autre valeur est refusée
+            à l''enregistrement (`400`).'
+          enum:
+          - CONTEXTUAL
+          - FULL
+          - NONE
+          - ACCORDION
+          type: string
+      type: object
+    HelpCenterDocumentSeeAlsoDTO:
+      additionalProperties: false
+      description: 'Le « Voir aussi » sous les articles : réglé dans le Studio, lu
+        par Core dans la **version en ligne** du centre pour composer la liste servie
+        (`seeAlso` du détail public d''un article). Un champ absent garde la valeur
+        de l''ancienne configuration (`articlePages.articleShowRelated`, `relatedDefault`,
+        `relatedCount`), que la migration v1 recopie ici. Le réglage d''un article
+        (`seeAlsoMode`) l''emporte toujours.'
+      properties:
+        count:
+          description: Le nombre d'articles suivants montrés, de 3 à 5.
+          format: int32
+          maximum: 5
+          minimum: 3
+          type: integer
+        mode:
+          description: 'Ce que montre un article qui n''a rien réglé : les articles
+            suivants de sa rubrique principale, puis la rubrique suivante quand il
+            en reste moins que `count`, ou seulement ceux qu''il a choisis à la main
+            (`manual`, aucun sinon).'
+          enum:
+          - next
+          - manual
+          type: string
+        show:
+          description: 'Le « Voir aussi » sur le centre d''aide. Faux : aucune liste
+            sous les articles du centre (les connecteurs et l''Espace agents gardent
+            la leur).'
+          type: boolean
+      type: object
+    HelpCenterDocumentThemeDTO:
+      additionalProperties: false
+      properties:
+        fonts:
+          description: Les polices du thème, 4 au plus. Éléments ouverts.
+          items:
+            additionalProperties: true
+            type: object
+          maxItems: 4
+          type: array
+        radius:
+          format: int32
+          maximum: 24
+          minimum: 0
+          type: integer
+        source:
+          enum:
+          - org
+          - own
+          type: string
+        tokens:
+          additionalProperties: true
+          description: Les jetons de style. Objet ouvert.
+          type: object
+      type: object
+info:
+  title: Contrat de test réduit (HelpCenterDocumentDTO)
+  version: test
+openapi: 3.0.3
+paths: {}

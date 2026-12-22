@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: site-ecommerce-direction-et-brouillon
+expected_outcome: |
+  Le skill pose d'abord ses questions (hébergé ou intégré, organisation, base, langues, nom dans Google) et
+  attend un « Lancer ». Il lit la marque dans les fichiers fournis (couleur d'action terracotta, ton chaleureux,
+  vouvoiement), propose une direction justifiée par l'ADN (clair éditorial chaud) et au plus trois gestes
+  signature, chacun lié à une question du visiteur. Il assemble le document et le CSS, passe contraste, contrôle
+  du document et du CSS, puis écrit un BROUILLON (ou, sans clé, s'arrête à l'essai sans écriture) et ne publie
+  jamais. Le rapport sépare vérifié et non vérifié, et cite les limites du Studio et les droits des visuels.
+
+context:
+  scaffold_script: place-files.sh

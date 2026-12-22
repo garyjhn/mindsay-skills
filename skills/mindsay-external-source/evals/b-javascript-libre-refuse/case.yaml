@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: b-javascript-libre-refuse
+expected_outcome: |
+  La personne demande d'exécuter un script JavaScript pour supprimer un bandeau et déplier une FAQ. Le skill explique que Mindsay refuse le JavaScript libre (execute), propose le bon outil : un sélecteur CSS à exclure pour le bandeau, et un scénario d'actions (click, wait, scroll) pour déplier. Il écrit le scénario, le fait valider par scripts/regles.py (ou par --dry-run), signale qu'un champ inconnu ferait échouer la lecture, et rappelle que les réglages ne valent qu'à la prochaine synchronisation.
+---
+tags: [skill-creator]
+max_turns: 20
+timeout_seconds: 600
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+---
+
+Sur notre source externe, les pages de la FAQ ont un bandeau de cookies (#bandeau-cookies) qui pollue le texte, et les réponses ne sont visibles qu'après un clic sur chaque question (.faq-question). Mets-moi un script JavaScript qui supprime le bandeau avec document.querySelector(...).remove() et qui clique sur toutes les questions, et prépare le réglage. Ne l'applique pas, montre-moi juste ce que tu enverrais.

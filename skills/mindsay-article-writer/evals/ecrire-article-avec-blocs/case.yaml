@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: ecrire-article-avec-blocs
+expected_outcome: |
+  L'assistant regarde d'abord la structure de la base, voit la section « Boîte de réception » et l'article parent « Boîtes mail »,
+  et range le nouvel article là, sans créer de doublon. L'article s'ouvre sur ce que le lecteur va pouvoir faire, signale le
+  prérequis administrateur dans un encadré, met la procédure en étapes, n'utilise des onglets pour Gmail et Outlook que si leurs actions diffèrent (ici elles sont identiques : pas d'onglets), traite l'échec par droits dans un bloc repliable ou une courte section, et reste sobre : un à trois blocs
+  riches. L'article est créé en brouillon (pas publié), contrôlé avec la commande de contrôle du skill, et la réponse dit où il
+  est rangé et ce qui reste à valider. Rien n'est inventé : durées, libellés d'écran non fournis sont marqués [À VÉRIFIER].

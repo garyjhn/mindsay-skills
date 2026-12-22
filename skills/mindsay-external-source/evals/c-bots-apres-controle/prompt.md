@@ -1,0 +1,1 @@
+Dans la base de test, crée la source externe à partir de l'analyse prête que je te donne (identifiant fourni), puis occupe-toi de la rendre propre. Je veux que les Bots ne répondent avec ces pages que quand c'est bon. Dis-moi le verdict avant de les allumer.

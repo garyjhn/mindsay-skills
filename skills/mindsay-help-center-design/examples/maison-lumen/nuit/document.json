@@ -1,0 +1,555 @@
+{
+ "schemaVersion": 2,
+ "theme": {
+  "tokens": {
+   "bg": "#FAF6F3",
+   "text": "#2A1620",
+   "accent": "#8A3B1B",
+   "border": "#EADCD8",
+   "heroBg": "#1C0F18",
+   "primary": "#B4532A",
+   "fontBody": "Inter",
+   "heroText": "#FFFFFF",
+   "cardStyle": "card",
+   "textMuted": "#6F5A66",
+   "fontHeading": "DM Sans",
+   "textSecondary": "#5E4651"
+  },
+  "fonts": [],
+  "radius": 18,
+  "source": "own"
+ },
+ "chrome": {
+  "header": {
+   "hasBg": true,
+   "title": "Aide Maison Lumen",
+   "links": [
+    {
+     "id": "lnk_h_boutique",
+     "label": "Retour à la boutique",
+     "url": "https://maison-lumen.example"
+    }
+   ]
+  },
+  "footer": {
+   "description": "Bougies et luminaires, faits à la main.",
+   "copyright": "© Maison Lumen",
+   "columns": [
+    {
+     "id": "col_1",
+     "title": "Liens utiles",
+     "links": [
+      {
+       "id": "lnk_f1_1",
+       "label": "Conditions de vente",
+       "url": "https://maison-lumen.example/cgv"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pages": {
+  "home": {
+   "hero": {
+    "align": "left",
+    "title": "Une question sur *votre commande* ?",
+    "subtitle": "Livraison, retour, entretien d'une bougie : la réponse est ici.",
+    "bgType": "color",
+    "showSearch": true,
+    "placeholder": "Suivre ma commande, retourner un article…",
+    "examples": [
+     "Suivre ma commande",
+     "Retourner un article",
+     "Entretenir une bougie"
+    ],
+    "examplesLabel": "Souvent demandé",
+    "textSize": "LG",
+    "minHeight": 280,
+    "searchSize": "LG",
+    "searchRadius": 12,
+    "searchButton": false,
+    "suggestFolders": true
+   },
+   "components": [
+    "blc_JeVeux",
+    "blc_Demarrer",
+    "blc_Rubriques",
+    "blc_Nouveautes",
+    "blc_Contact"
+   ]
+  },
+  "custom": [
+   {
+    "id": "pg_suivreCommande",
+    "name": "Suivre ma commande",
+    "slug": "suivre-ma-commande",
+    "styleName": "parcours-page",
+    "hero": {
+     "align": "left",
+     "title": "Suivre ma commande",
+     "subtitle": "De la préparation à la livraison, étape par étape.",
+     "bgType": "color",
+     "showSearch": false,
+     "textSize": "LG",
+     "minHeight": 200,
+     "examples": []
+    },
+    "components": [
+     "blc_SuivreEtapes",
+     "blc_SuivreRecherche",
+     "blc_SuivreSuite"
+    ]
+   },
+   {
+    "id": "pg_premiereCommande",
+    "name": "Passer ma première commande",
+    "slug": "premiere-commande",
+    "styleName": "parcours-page",
+    "hero": {
+     "align": "left",
+     "title": "Passer ma première commande",
+     "subtitle": "Du choix de la bougie à la confirmation, en trois étapes.",
+     "bgType": "color",
+     "showSearch": false,
+     "textSize": "LG",
+     "minHeight": 200,
+     "examples": []
+    },
+    "components": [
+     "blc_CommanderEtapes",
+     "blc_CommanderRecherche"
+    ]
+   },
+   {
+    "id": "pg_entreeLivraison",
+    "name": "Livraison et retours",
+    "slug": "livraison-et-retours",
+    "styleName": "entree-rubrique",
+    "hero": {
+     "align": "left",
+     "title": "Livraison et retours",
+     "subtitle": "Les délais, le suivi du colis, les retours et les remboursements.",
+     "bgType": "color",
+     "showSearch": true,
+     "placeholder": "Chercher dans cette rubrique",
+     "textSize": "LG",
+     "minHeight": 200,
+     "examples": []
+    },
+    "components": [
+     "blc_Commencer",
+     "blc_Courantes",
+     "blc_Parcourir"
+    ]
+   }
+  ],
+  "internal": {
+   "homeHero": false,
+   "breadcrumbSearch": true,
+   "breadcrumbSticky": true,
+   "backLink": true,
+   "article": {
+    "toc": true,
+    "updatedAt": true,
+    "sideMenu": "ACCORDION"
+   },
+   "section": {
+    "description": true,
+    "sideMenu": "ACCORDION"
+   }
+  }
+ },
+ "components": {
+  "blc_JeVeux": {
+   "type": "links",
+   "name": "Je veux",
+   "styleName": "je-veux",
+   "settings": {
+    "title": "Je veux…",
+    "display": "tiles",
+    "columns": 4,
+    "items": [
+     {
+      "id": "lnk_je-veux1",
+      "kind": "page",
+      "title": "Suivre ma commande",
+      "page": "pg_suivreCommande",
+      "icon": "<<FILE:colis>>"
+     },
+     {
+      "id": "lnk_je-veux2",
+      "kind": "article",
+      "title": "Retourner un article",
+      "article": "<<ARTICLE:Retourner un article>>",
+      "icon": "<<FILE:retour>>"
+     },
+     {
+      "id": "lnk_je-veux3",
+      "kind": "section",
+      "title": "Entretenir mes bougies",
+      "section": "<<SECTION:Entretien>>",
+      "icon": "<<FILE:bougie>>"
+     },
+     {
+      "id": "lnk_je-veux4",
+      "kind": "page",
+      "title": "Passer ma première commande",
+      "page": "pg_premiereCommande",
+      "icon": "<<FILE:panier>>"
+     }
+    ]
+   },
+   "layout": null,
+   "period": null,
+   "audience": null
+  },
+  "blc_Demarrer": {
+   "type": "articles",
+   "name": "Pour démarrer",
+   "styleName": "demarrer",
+   "settings": {
+    "mode": "manual",
+    "style": "list",
+    "title": "Pour votre première commande",
+    "hideEmpty": true,
+    "pins": [
+     {
+      "articleId": "<<ARTICLE:Choisir sa bougie>>"
+     },
+     {
+      "articleId": "<<ARTICLE:Passer commande>>"
+     },
+     {
+      "articleId": "<<ARTICLE:Suivre ma commande>>"
+     },
+     {
+      "articleId": "<<ARTICLE:Retourner un article>>"
+     }
+    ]
+   },
+   "layout": null,
+   "period": null,
+   "audience": null
+  },
+  "blc_Rubriques": {
+   "type": "sections",
+   "name": "Rubriques",
+   "styleName": "rubriques",
+   "settings": {
+    "style": "classic",
+    "title": "Toutes les rubriques",
+    "columns": 3,
+    "media": "none",
+    "sectionIds": [
+     "<<SECTION:Commande>>",
+     "<<SECTION:Livraison>>",
+     "<<SECTION:Retours>>",
+     "<<SECTION:Entretien>>",
+     "<<SECTION:Compte>>",
+     "<<SECTION:Cadeaux>>"
+    ]
+   },
+   "layout": null,
+   "period": null,
+   "audience": null
+  },
+  "blc_Contact": {
+   "type": "contact",
+   "name": "Contact",
+   "styleName": "contact",
+   "settings": {
+    "title": "Besoin d'un conseiller ?",
+    "style": "buttons",
+    "channels": [
+     {
+      "label": "Écrire au service client",
+      "icon": "mail",
+      "href": "https://maison-lumen.example/contact",
+      "hours": "Du lundi au vendredi, 9 h – 17 h"
+     }
+    ]
+   },
+   "layout": null,
+   "period": null,
+   "audience": null
+  },
+  "blc_SuivreEtapes": {
+   "type": "articles",
+   "name": "Étapes de suivi",
+   "styleName": "parcours",
+   "settings": {
+    "mode": "manual",
+    "style": "card",
+    "title": "Les étapes",
+    "hideEmpty": true,
+    "pins": [
+     {
+      "articleId": "<<ARTICLE:Passer commande>>"
+     },
+     {
+      "articleId": "<<ARTICLE:Suivre ma commande>>"
+     },
+     {
+      "articleId": "<<ARTICLE:Retourner un article>>"
+     }
+    ]
+   },
+   "layout": null,
+   "period": null,
+   "audience": null
+  },
+  "blc_SuivreRecherche": {
+   "type": "search",
+   "name": "Recherche du parcours",
+   "styleName": "parcours-recherche",
+   "settings": {
+    "title": "Une question en route ?"
+   },
+   "layout": null,
+   "period": null,
+   "audience": null
+  },
+  "blc_SuivreSuite": {
+   "type": "articles",
+   "name": "Pour aller plus loin",
+   "styleName": "parcours-suite",
+   "settings": {
+    "mode": "manual",
+    "style": "list",
+    "title": "Pour aller plus loin",
+    "hideEmpty": true,
+    "pins": [
+     {
+      "articleId": "<<ARTICLE:Les délais de livraison>>"
+     },
+     {
+      "articleId": "<<ARTICLE:Les moyens de paiement>>"
+     },
+     {
+      "articleId": "<<ARTICLE:Entretenir une bougie>>"
+     }
+    ]
+   },
+   "layout": null,
+   "period": null,
+   "audience": null
+  },
+  "blc_CommanderEtapes": {
+   "type": "articles",
+   "name": "Étapes de commande",
+   "styleName": "parcours",
+   "settings": {
+    "mode": "manual",
+    "style": "card",
+    "title": "Les étapes",
+    "hideEmpty": true,
+    "pins": [
+     {
+      "articleId": "<<ARTICLE:Choisir sa bougie>>"
+     },
+     {
+      "articleId": "<<ARTICLE:Passer commande>>"
+     },
+     {
+      "articleId": "<<ARTICLE:Suivre ma commande>>"
+     }
+    ]
+   },
+   "layout": null,
+   "period": null,
+   "audience": null
+  },
+  "blc_CommanderRecherche": {
+   "type": "search",
+   "name": "Recherche commande",
+   "styleName": "parcours-recherche",
+   "settings": {
+    "title": "Une question en route ?"
+   },
+   "layout": null,
+   "period": null,
+   "audience": null
+  },
+  "blc_Nouveautes": {
+   "type": "articles",
+   "name": "Nouveautés",
+   "styleName": "nouveautes",
+   "settings": {
+    "mode": "auto",
+    "style": "list",
+    "title": "Les nouveautés",
+    "sort": "recent",
+    "count": 4,
+    "hideEmpty": true
+   },
+   "layout": null,
+   "period": null,
+   "audience": null
+  },
+  "blc_Commencer": {
+   "type": "articles",
+   "name": "Par où commencer",
+   "styleName": "commencer",
+   "settings": {
+    "mode": "manual",
+    "style": "card",
+    "title": "Par où commencer",
+    "hideEmpty": true,
+    "pins": [
+     {
+      "articleId": "<<ARTICLE:Les délais de livraison>>"
+     },
+     {
+      "articleId": "<<ARTICLE:Suivre ma commande>>"
+     },
+     {
+      "articleId": "<<ARTICLE:Retourner un article>>"
+     }
+    ]
+   },
+   "layout": {
+    "width": "half"
+   },
+   "period": null,
+   "audience": null
+  },
+  "blc_Courantes": {
+   "type": "articles",
+   "name": "Tâches courantes",
+   "styleName": "courantes",
+   "settings": {
+    "mode": "manual",
+    "style": "list",
+    "title": "Tâches courantes",
+    "hideEmpty": true,
+    "pins": [
+     {
+      "articleId": "<<ARTICLE:Changer l'adresse de livraison>>"
+     },
+     {
+      "articleId": "<<ARTICLE:Les moyens de paiement>>"
+     },
+     {
+      "articleId": "<<ARTICLE:Suivre ma commande>>"
+     },
+     {
+      "articleId": "<<ARTICLE:Retourner un article>>"
+     }
+    ]
+   },
+   "layout": {
+    "width": "half"
+   },
+   "period": null,
+   "audience": null
+  },
+  "blc_Parcourir": {
+   "type": "links",
+   "name": "Tout parcourir",
+   "styleName": "parcourir",
+   "settings": {
+    "display": "button",
+    "title": "",
+    "items": [
+     {
+      "id": "lnk_parcourir1",
+      "kind": "section",
+      "title": "Parcourir tous les articles de la rubrique",
+      "section": "<<SECTION:Livraison>>"
+     }
+    ]
+   },
+   "layout": null,
+   "period": null,
+   "audience": null
+  }
+ },
+ "componentOrder": [
+  "blc_JeVeux",
+  "blc_Demarrer",
+  "blc_Rubriques",
+  "blc_Contact",
+  "blc_SuivreEtapes",
+  "blc_SuivreRecherche",
+  "blc_SuivreSuite",
+  "blc_CommanderEtapes",
+  "blc_CommanderRecherche",
+  "blc_Nouveautes",
+  "blc_Commencer",
+  "blc_Courantes",
+  "blc_Parcourir"
+ ],
+ "files": [
+  {
+   "id": "<<FILE:colis>>",
+   "name": "Icône colis",
+   "kind": "icon",
+   "url": "<<FILE_URL:colis>>"
+  },
+  {
+   "id": "<<FILE:retour>>",
+   "name": "Icône retour",
+   "kind": "icon",
+   "url": "<<FILE_URL:retour>>"
+  },
+  {
+   "id": "<<FILE:bougie>>",
+   "name": "Icône bougie",
+   "kind": "icon",
+   "url": "<<FILE_URL:bougie>>"
+  },
+  {
+   "id": "<<FILE:panier>>",
+   "name": "Icône panier",
+   "kind": "icon",
+   "url": "<<FILE_URL:panier>>"
+  },
+  {
+   "id": "<<FILE:compte>>",
+   "name": "Icône compte",
+   "kind": "icon",
+   "url": "<<FILE_URL:compte>>"
+  },
+  {
+   "id": "<<FILE:cadeau>>",
+   "name": "Icône cadeau",
+   "kind": "icon",
+   "url": "<<FILE_URL:cadeau>>"
+  }
+ ],
+ "texts": {
+  "en": {
+   "pages.home.hero.title": "A question about *your order*?",
+   "pages.home.hero.subtitle": "Delivery, returns, candle care: the answer is here.",
+   "pages.home.hero.placeholder": "Track my order, return an item…",
+   "pages.home.hero.examples.0": "Track my order",
+   "pages.home.hero.examples.1": "Return an item",
+   "pages.home.hero.examples.2": "Care for a candle",
+   "pages.home.hero.examplesLabel": "Often asked",
+   "components.blc_JeVeux.settings.title": "I want to…",
+   "components.blc_JeVeux.settings.items.lnk_je-veux1.title": "Track my order",
+   "components.blc_JeVeux.settings.items.lnk_je-veux2.title": "Return an item",
+   "components.blc_JeVeux.settings.items.lnk_je-veux3.title": "Care for my candles",
+   "components.blc_JeVeux.settings.items.lnk_je-veux4.title": "Place my first order",
+   "components.blc_Demarrer.settings.title": "For your first order",
+   "components.blc_Rubriques.settings.title": "All topics",
+   "components.blc_Contact.settings.title": "Need an adviser?",
+   "pages.custom.pg_suivreCommande.hero.title": "Track my order",
+   "pages.custom.pg_suivreCommande.hero.subtitle": "From preparation to delivery, step by step.",
+   "chrome.header.title": "Maison Lumen Help",
+   "components.blc_SuivreSuite.settings.title": "Going further",
+   "components.blc_CommanderEtapes.settings.title": "The steps",
+   "components.blc_CommanderRecherche.settings.title": "A question along the way?",
+   "pages.custom.pg_premiereCommande.hero.title": "Place my first order",
+   "pages.custom.pg_premiereCommande.hero.subtitle": "From choosing a candle to confirmation, in three steps.",
+   "components.blc_Nouveautes.settings.title": "What's new",
+   "components.blc_Commencer.settings.title": "Where to start",
+   "components.blc_Courantes.settings.title": "Common tasks",
+   "pages.custom.pg_entreeLivraison.hero.title": "Delivery and returns",
+   "pages.custom.pg_entreeLivraison.hero.subtitle": "Delivery times, parcel tracking, returns and refunds.",
+   "components.blc_Parcourir.settings.items.lnk_parcourir1.title": "Browse every article in this section"
+  }
+ },
+ "_lire": "Exemple générique (marque fictive « Maison Lumen »). Les marques <<ARTICLE:titre exact>>, <<SECTION:nom exact>> et <<FILE:nom>> sont remplacées par exemple-ecrire-brouillon.py (identifiant réel dans la base, identifiant du fichier téléversé) ; une référence introuvable est retirée avec un avertissement, et un bloc qui n'affiche plus rien est retiré. Le CSS est dans style.css."
+}

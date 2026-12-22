@@ -1,0 +1,10 @@
+{
+ "bg": "#FFFFFF",
+ "text": "#2B1D17",
+ "textSecondary": "#5C4A40",
+ "textMuted": "#7A6558",
+ "primary": "#B4532A",
+ "heroBg": "#FBEFE8",
+ "heroText": "#2B1D17",
+ "border": "#EBDDD3"
+}

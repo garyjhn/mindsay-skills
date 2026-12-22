@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: c-bots-apres-controle
+expected_outcome: |
+  Sur un espace de test, une source est créée à partir d'une analyse prête, avec les Bots éteints (canal Espace agents seulement). Après la première synchronisation, le contrôle du texte lu signale un menu et un bandeau répétés ; un sélecteur est posé, une nouvelle synchronisation est lancée, le verdict devient « propre ». Les Bots ne sont allumés qu'après ce verdict et l'accord de la personne. Le rapport dit ce qui n'est pas vérifié (un échantillon de pages).
+---
+tags: [skill-creator]
+max_turns: 40
+timeout_seconds: 1800
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, WebFetch]
+---
+
+Dans la base de test, crée la source externe à partir de l'analyse prête que je te donne (identifiant fourni), puis occupe-toi de la rendre propre. Je veux que les Bots ne répondent avec ces pages que quand c'est bon. Dis-moi le verdict avant de les allumer.

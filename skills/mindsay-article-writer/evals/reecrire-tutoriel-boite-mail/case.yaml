@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: reecrire-tutoriel-boite-mail
+expected_outcome: |
+  L'article est réécrit sous forme de tutoriel : la première phrase dit ce que le lecteur va pouvoir faire, une section « Avant de commencer » précède les étapes, les étapes sont numérotées, courtes et commencent par un verbe, une section « Vérifier que ça fonctionne » dit quoi tester et quoi voir. Le titre de niveau 1 en double, les mots de remplissage et le point d'exclamation ont disparu. Ce que le texte d'origine ne dit pas (durée de la synchronisation, libellés exacts de l'écran de connexion, procédure du mot de passe d'application) n'est pas inventé : il est marqué [À VÉRIFIER : …] ou renvoyé à un article existant. La réponse rend le brief, un diagnostic de 8 lignes au plus, les points à faire vérifier et les mesures avant/après du script de mesure.
+
+context:
+  scaffold_script: place-files.sh

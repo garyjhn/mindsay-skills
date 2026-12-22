@@ -1,0 +1,134 @@
+{
+  "_doc": "Modèles par secteur : un point de départ pour la mise en page de l'accueil, jamais un résultat. $SECTIONS = les noms des sections de la base ; $POPULAR = les articles les plus lus ; $FAQ = 6 à 10 articles à épingler ; $URGENT = message d'actualité (retirer s'il n'y en a pas). Voir reference/sectors.md.",
+  "retail": {
+    "label": "Commerce en ligne, retail, marketplace",
+    "keywords": ["boutique", "panier", "livraison", "commande", "retour", "e-commerce", "marketplace", "mode", "beauté", "cosmétique"],
+    "preset": "soft", "radius": 14, "cardStyle": "floating", "titleCase": "none",
+    "hero": {"align": "center", "minHeight": 260, "textSize": "LG", "bg": "color", "search": {"placeholder": "Une question sur une commande, une livraison, un retour…", "examples": ["Suivre ma commande", "Retourner un article", "Modifier mon adresse"]}},
+    "home": [
+      {"kind": "message", "name": "Info livraison", "level": "info", "text": "$URGENT"},
+      {"kind": "links", "name": "Raccourcis", "display": "tiles", "columns": 4, "items": "$SHORTCUTS(4)"},
+      {"kind": "sections", "name": "Rubriques", "title": "Toutes les rubriques", "style": "classic", "columns": 3, "media": "icons", "sections": "$SECTIONS"},
+      {"kind": "articles", "name": "Questions fréquentes", "title": "Questions fréquentes", "mode": "manual", "style": "faq", "pins": "$FAQ"},
+      {"kind": "contact", "name": "Contact", "title": "Besoin d'un conseiller ?", "style": "cards", "channels": "$CHANNELS"}
+    ],
+    "why": "Le client arrive avec une commande en tête : suivi, livraison et retour passent avant toute rubrique."
+  },
+  "transport": {
+    "label": "Transport, mobilité, voyages en train/avion/bus",
+    "keywords": ["train", "billet", "horaires", "ligne", "voyage", "abonnement", "gare", "bus", "tram", "métro", "vol"],
+    "preset": "clean", "radius": 8, "cardStyle": "card", "titleCase": "none",
+    "hero": {"align": "left", "minHeight": 240, "textSize": "LG", "bg": "color", "search": {"placeholder": "Billet, abonnement, retard, objet perdu…", "examples": ["Mon train est annulé", "Modifier mon billet", "Objets trouvés"]}},
+    "home": [
+      {"kind": "message", "name": "Info trafic", "level": "urgent", "text": "$URGENT"},
+      {"kind": "links", "name": "Je cherche", "title": "Je cherche", "display": "tiles", "columns": 4, "items": "$SHORTCUTS(4)"},
+      {"kind": "articles", "name": "Plus consultés", "title": "Les plus consultés", "mode": "auto", "sort": "popular", "count": 6, "style": "list"},
+      {"kind": "sections", "name": "Rubriques", "title": "Toutes les rubriques", "style": "compact", "columns": 2, "media": "icons", "sections": "$SECTIONS"},
+      {"kind": "contact", "name": "Contact", "title": "Nous contacter", "style": "buttons", "channels": "$CHANNELS"}
+    ],
+    "why": "Le voyageur est pressé et parfois en difficulté : l'info trafic se voit en haut, les cas courants sont à un clic."
+  },
+  "finance": {
+    "label": "Banque, assurance, mutuelle, fintech",
+    "keywords": ["compte", "carte", "virement", "sinistre", "contrat", "mutuelle", "épargne", "crédit", "assurance", "paiement"],
+    "preset": "clean", "radius": 6, "cardStyle": "card", "titleCase": "none",
+    "hero": {"align": "left", "minHeight": 220, "textSize": "MD", "bg": "color", "search": {"placeholder": "Carte, virement, sinistre, contrat…", "examples": ["Faire opposition à ma carte", "Déclarer un sinistre", "Plafond de virement"]}},
+    "home": [
+      {"kind": "contact", "name": "Urgence", "title": "Une urgence ?", "style": "cards", "channels": "$URGENT_CHANNELS"},
+      {"kind": "sections", "name": "Rubriques", "title": "Choisissez un sujet", "style": "classic", "columns": 3, "media": "icons", "sections": "$SECTIONS"},
+      {"kind": "articles", "name": "Plus consultés", "title": "Questions fréquentes", "mode": "manual", "style": "faq", "pins": "$FAQ"}
+    ],
+    "why": "L'urgence (carte perdue, sinistre) doit être trouvable sans chercher ; ton sobre, angles peu arrondis, aucune couleur criarde."
+  },
+  "saas": {
+    "label": "Logiciel B2B, SaaS, plateforme",
+    "keywords": ["intégration", "api", "plan", "facturation", "workspace", "dashboard", "équipe", "documentation"],
+    "preset": "clean", "radius": 10, "cardStyle": "card", "titleCase": "none",
+    "hero": {"align": "center", "minHeight": 240, "textSize": "LG", "bg": "color", "search": {"placeholder": "Rechercher dans l'aide…", "examples": ["Connecter mon outil", "Inviter un collègue", "Facture et abonnement"]}},
+    "home": [
+      {"kind": "sections", "name": "Rubriques", "title": "Explorer par sujet", "style": "classic", "columns": 3, "media": "icons", "sections": "$SECTIONS"},
+      {"kind": "articles", "name": "Pour démarrer", "title": "Pour démarrer", "mode": "manual", "style": "cards", "pins": "$FAQ"},
+      {"kind": "articles", "name": "Plus consultés", "title": "Les plus consultés", "mode": "auto", "sort": "popular", "count": 6, "style": "list"},
+      {"kind": "contact", "name": "Contact", "title": "Pas trouvé votre réponse ?", "style": "buttons", "channels": "$CHANNELS"}
+    ],
+    "why": "L'utilisateur explore par sujet puis lit ; l'accueil le guide d'abord vers le démarrage, ensuite vers les sujets avancés."
+  },
+  "sport": {
+    "label": "Sport, billetterie, événementiel, spectacle, culture",
+    "keywords": ["match", "billet", "abonnement", "stade", "spectacle", "festival", "concert", "club", "supporter"],
+    "preset": "editorial", "radius": 0, "cardStyle": "card", "titleCase": "uppercase",
+    "hero": {"align": "left", "minHeight": 380, "textSize": "XL", "bg": "image", "textColor": "#FFFFFF", "search": {"placeholder": "Billet, abonnement, accès au stade…", "radius": 0, "examples": ["Acheter un billet", "Accès au stade", "Revendre mon billet"]}},
+    "home": [
+      {"kind": "articles", "name": "Informations du moment", "title": "Informations du moment", "mode": "manual", "style": "list", "width": "half", "background": "color", "backgroundColor": "$HERO_BG", "pins": "$FAQ(6)"},
+      {"kind": "articles", "name": "Prochain événement", "title": "Prochain événement", "mode": "manual", "style": "list", "width": "half", "pins": "$FAQ(4)"},
+      {"kind": "sections", "name": "Thématiques", "title": "Choisissez une thématique", "style": "classic", "columns": 4, "media": "none", "click": "expand", "sections": "$SECTIONS"},
+      {"kind": "articles", "name": "Questions fréquentes", "title": "Questions fréquentes", "mode": "manual", "style": "list", "pins": "$FAQ"}
+    ],
+    "why": "Le fan veut l'info du moment (match, ouverture de vente) avant tout : deux colonnes en tête, thématiques ensuite."
+  },
+  "public": {
+    "label": "Service public, collectivité, association, établissement",
+    "keywords": ["démarche", "mairie", "dossier", "usager", "association", "adhésion", "don", "inscription", "préfecture"],
+    "preset": "clean", "radius": 6, "cardStyle": "card", "titleCase": "none",
+    "hero": {"align": "left", "minHeight": 220, "textSize": "MD", "bg": "color", "search": {"placeholder": "Quelle démarche cherchez-vous ?", "examples": ["Faire une demande", "Suivre mon dossier", "Contacter un agent"]}},
+    "home": [
+      {"kind": "message", "name": "Information", "level": "info", "text": "$URGENT"},
+      {"kind": "sections", "name": "Démarches", "title": "Vos démarches", "style": "classic", "columns": 3, "media": "icons", "sections": "$SECTIONS"},
+      {"kind": "articles", "name": "Plus consultés", "title": "Les plus consultées", "mode": "auto", "sort": "popular", "count": 6, "style": "list"},
+      {"kind": "contact", "name": "Contact", "title": "Nous joindre", "style": "cards", "channels": "$CHANNELS"}
+    ],
+    "why": "Vocabulaire de l'usager (démarches, pas services), contraste élevé, gros éléments cliquables, contact humain visible."
+  },
+  "health": {
+    "label": "Santé, bien-être, pharmacie, mutuelle santé",
+    "keywords": ["rendez-vous", "patient", "ordonnance", "remboursement", "soin", "praticien", "santé"],
+    "preset": "soft", "radius": 12, "cardStyle": "floating", "titleCase": "none",
+    "hero": {"align": "center", "minHeight": 240, "textSize": "LG", "bg": "color", "search": {"placeholder": "Rendez-vous, remboursement, compte…", "examples": ["Prendre rendez-vous", "Se faire rembourser", "Récupérer mes documents"]}},
+    "home": [
+      {"kind": "contact", "name": "Urgence", "title": "En cas d'urgence", "style": "cards", "channels": "$URGENT_CHANNELS"},
+      {"kind": "sections", "name": "Rubriques", "title": "Par sujet", "style": "classic", "columns": 3, "media": "icons", "sections": "$SECTIONS"},
+      {"kind": "articles", "name": "Questions fréquentes", "title": "Questions fréquentes", "mode": "manual", "style": "faq", "pins": "$FAQ"}
+    ],
+    "why": "Rassurer et orienter : l'urgence médicale renvoie vers les secours, jamais vers un article."
+  },
+  "travel": {
+    "label": "Tourisme, hôtellerie, loisirs, parcs",
+    "keywords": ["séjour", "réservation", "hôtel", "parc", "billetterie", "annulation", "vacances", "location"],
+    "preset": "soft", "radius": 16, "cardStyle": "floating", "titleCase": "none",
+    "hero": {"align": "center", "minHeight": 340, "textSize": "XL", "bg": "image", "textColor": "#FFFFFF", "search": {"placeholder": "Réservation, annulation, accès, horaires…", "examples": ["Modifier ma réservation", "Horaires d'ouverture", "Annulation et remboursement"]}},
+    "home": [
+      {"kind": "message", "name": "Info du jour", "level": "info", "text": "$URGENT"},
+      {"kind": "links", "name": "Raccourcis", "display": "tiles", "columns": 4, "items": "$SHORTCUTS(4)"},
+      {"kind": "sections", "name": "Rubriques", "title": "Préparer sa venue", "style": "classic", "columns": 3, "media": "icons", "sections": "$SECTIONS"},
+      {"kind": "articles", "name": "Questions fréquentes", "title": "Questions fréquentes", "mode": "manual", "style": "faq", "pins": "$FAQ"},
+      {"kind": "contact", "name": "Contact", "title": "Une question avant de venir ?", "style": "buttons", "channels": "$CHANNELS"}
+    ],
+    "why": "Une photo qui donne envie, puis des réponses rapides sur la réservation, l'accès et l'annulation."
+  },
+  "utility": {
+    "label": "Énergie, télécom, eau, services de réseau",
+    "keywords": ["facture", "contrat", "compteur", "box", "forfait", "panne", "abonnement", "mensualisation", "énergie"],
+    "preset": "clean", "radius": 8, "cardStyle": "card", "titleCase": "none",
+    "hero": {"align": "left", "minHeight": 240, "textSize": "LG", "bg": "color", "search": {"placeholder": "Facture, panne, contrat, déménagement…", "examples": ["Comprendre ma facture", "Signaler une panne", "Déménager"]}},
+    "home": [
+      {"kind": "message", "name": "Incident en cours", "level": "urgent", "text": "$URGENT"},
+      {"kind": "links", "name": "Raccourcis", "display": "tiles", "columns": 4, "items": "$SHORTCUTS(4)"},
+      {"kind": "sections", "name": "Rubriques", "title": "Toutes les rubriques", "style": "classic", "columns": 3, "media": "icons", "sections": "$SECTIONS"},
+      {"kind": "articles", "name": "Questions fréquentes", "title": "Questions fréquentes", "mode": "manual", "style": "faq", "pins": "$FAQ"},
+      {"kind": "contact", "name": "Contact", "title": "Parler à un conseiller", "style": "buttons", "channels": "$CHANNELS"}
+    ],
+    "why": "L'incident en cours (panne) prime ; ensuite facture, contrat et déménagement, les trois motifs d'appel."
+  },
+  "generic": {
+    "label": "Autre secteur (point de départ neutre)",
+    "keywords": [],
+    "preset": "clean", "radius": 10, "cardStyle": "card", "titleCase": "none",
+    "hero": {"align": "center", "minHeight": 240, "textSize": "LG", "bg": "color", "search": {"placeholder": "Rechercher dans l'aide…", "examples": []}},
+    "home": [
+      {"kind": "sections", "name": "Rubriques", "title": "Par sujet", "style": "classic", "columns": 3, "media": "icons", "sections": "$SECTIONS"},
+      {"kind": "articles", "name": "Questions fréquentes", "title": "Questions fréquentes", "mode": "manual", "style": "faq", "pins": "$FAQ"},
+      {"kind": "contact", "name": "Contact", "title": "Pas trouvé votre réponse ?", "style": "buttons", "channels": "$CHANNELS"}
+    ],
+    "why": "Un accueil sobre : rubriques, questions fréquentes, contact."
+  }
+}

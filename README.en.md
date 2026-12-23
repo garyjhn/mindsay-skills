@@ -37,6 +37,9 @@ To install by hand, copy **every** folder in `skills/` to `~/.claude/skills/`: s
 | [mindsay-article-writer](skills/mindsay-article-writer/SKILL.md) | A clear, well-composed article that uses the right editor blocks | "Write an article on changing a delivery address" |
 | [mindsay-knowledge-base](skills/mindsay-knowledge-base/SKILL.md) | Articles read, edited, organized and published | "Change 48 hours to 72 hours in the Delivery article" |
 | [mindsay-external-source](skills/mindsay-external-source/SKILL.md) | The useful pages of your website, clean and in sync | "Sync the Delivery pages of our website" |
+| [mindsay-knowledge-audit](skills/mindsay-knowledge-audit/SKILL.md) | Outdated, duplicate and conflicting articles, each with the sentence that proves it | "Clean up our knowledge base" |
+| [mindsay-knowledge-gaps](skills/mindsay-knowledge-gaps/SKILL.md) | The articles to write first, based on real customer requests | "Here is a ticket export: which articles are we missing?" |
+| [mindsay-change-rollout](skills/mindsay-change-rollout/SKILL.md) | One change applied everywhere, with a before and after for each sentence | "Returns go from 30 to 45 days, update the whole base" |
 | [mindsay-help-center-setup](skills/mindsay-help-center-setup/SKILL.md) | A branded help center draft, built from your website | "Create our help center from our website" |
 | [mindsay-help-center-design](skills/mindsay-help-center-design/SKILL.md) | A custom design with guided journey pages | "Redesign our help center" |
 | [mindsay-help-center-clone](skills/mindsay-help-center-clone/SKILL.md) | Your current help center copied into Mindsay | "Migrate this help center to Mindsay" |

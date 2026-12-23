@@ -3,7 +3,7 @@
 Toutes acceptent `--base <id>` avant ou après le nom de la commande. `S` = dossier `scripts/` du skill.
 
 ## Sommaire
-- Explorer : doctor, bases, sections, tree, find, link, read, check
+- Explorer : doctor, bases, sections, tree, find, link, read, check, export
 - Écrire : create, update
 - Mettre en ligne : publish, channels
 - Ranger : move, delete, restore, image
@@ -20,6 +20,7 @@ Toutes acceptent `--base <id>` avant ou après le nom de la commande. `S` = doss
 | `link <motif>` | Donne le lien interne prêt à coller vers les articles dont le titre contient le motif, et signale ceux qui ne sont pas publiés | `… --base <id> link "boîte mail"` |
 | `check <article>` | Contrôle un article : structure des blocs, liens internes, images, nombre de blocs enrichis, description, puis la page publique (adresse, code HTTP, titre affiché). Code de sortie 1 s'il y a une erreur | `… --base <id> check "Installer le widget"` |
 | `read <article>` | Fiche et contenu. `--format md` (markdown seul), `json` (tout), `--out fichier`, `--publiee` (version en ligne au lieu du brouillon) | `… read "Installer le widget" --format md --out a.md` |
+| `export --out <dossier>` | Copie toute la base sur l'ordinateur : un fichier markdown par article, par version et par langue, plus `index.json` (titre, section, canaux, dates, vérification, votes). `--archives` ajoute les articles archivés. S'arrête si le dossier n'est pas vide, et nomme chaque version non copiée | `… --base <id> export --out copie` |
 
 `read` affiche la version de travail : le brouillon s'il existe, sinon la version publiée. La ligne « canaux » dit où l'article est visible. Un bloc sans écriture lisible est recopié en JSON et signalé.
 

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: a-distinguer-manque-et-introuvable
+expected_outcome: |
+  L'assistant prépare l'export, regroupe les demandes et donne quatre verdicts différents : l'adresse à écrire,
+  le paiement en plusieurs fois à rendre trouvable, le code promo à diffuser, le suivi déjà couvert.
+  Aucune donnée personnelle n'apparaît dans la réponse.
+
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,1 @@
+Un article soldé se retourne dans les 30 jours, comme les autres. Voir [Retourner un article](#/article/00000099-1111-4111-8111-111111111111). Gardez l'étiquette sur le produit : sans elle, nous ne pouvons pas le reprendre.

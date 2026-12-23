@@ -30,6 +30,8 @@ python3 $S/mindsay.py --base <id> read "<titre>"     # la fiche et le texte
 python3 $S/mindsay.py --base <id> check "<titre>"    # blocs, liens, images, page publique
 ```
 
+Pour un travail sur toute la base, copiez-la d'abord avec `export --out copie`, puis suivez le skill dédié : `mindsay-knowledge-audit` (faire le ménage), `mindsay-knowledge-gaps` (trouver les articles manquants) ou `mindsay-change-rollout` (répercuter un changement).
+
 Un article se désigne par son titre ou par les 8 premiers caractères de son identifiant. Un morceau de titre suffit pour lire. Pour écrire, donnez le titre exact ou l'identifiant.
 
 ## Modifier un article

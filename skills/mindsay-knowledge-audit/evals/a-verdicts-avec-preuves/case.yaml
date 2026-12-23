@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: a-verdicts-avec-preuves
+expected_outcome: |
+  L'assistant relève les indices, lit les articles signalés et rend un tableau court : l'offre terminée à retirer,
+  le doublon de retour à fusionner, le lien cassé à corriger, et le délai de remboursement (5 ou 10 jours) à confirmer.
+  Il ne tranche pas entre 5 et 10 jours et ne modifie rien.
+
+context:
+  scaffold_script: place-files.sh

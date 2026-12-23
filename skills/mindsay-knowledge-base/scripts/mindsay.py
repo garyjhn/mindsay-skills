@@ -120,10 +120,10 @@ def expliquer(e):
     return f"Erreur {s} sur {e.methode} {e.chemin} : {d}"
 
 
-def api(methode, chemin, params=None, corps=None, brut=False, essais=3):
+def api(methode, chemin, params=None, corps=None, brut=False, essais=3, entetes_plus=None):
     url = GW + chemin + ("?" + urllib.parse.urlencode(params) if params else "")
     data = json.dumps(corps).encode() if corps is not None else None
-    h = entetes()
+    h = {**entetes(), **(entetes_plus or {})}
     if data: h["Content-Type"] = "application/json"
     # On ne rejoue jamais un POST : un nouvel essai pourrait créer un doublon.
     essais = 1 if methode == "POST" else essais
@@ -434,6 +434,67 @@ def cmd_read(a):
     if bruts and a.format != "json":
         print("À savoir : ces blocs n'ont pas d'écriture lisible et sont recopiés en JSON dans « :::brut » ("
               + ", ".join(bruts) + "). Laissez-les tels quels, ou modifiez-les dans l'éditeur Mindsay.", file=sys.stderr)
+
+
+def cmd_export(a):
+    """Copie toute la base dans un dossier local : un fichier markdown par version et par langue, plus index.json.
+    Les skills d'entretien (audit, manques, changement) travaillent sur cette copie. Ne modifie rien dans Mindsay."""
+    import tiptap2md
+    importer_md2tiptap(obligatoire=False)
+    dest = Path(a.out)
+    if dest.exists() and any(dest.iterdir()):
+        raise Echec(f"Le dossier {dest} n'est pas vide : choisissez-en un autre, pour ne pas mélanger deux copies.")
+    (dest / "articles").mkdir(parents=True, exist_ok=True)
+    lignes, echecs = [], []
+    listes = [x for x in tous_articles(a.base) if x["status"] != "ARCHIVED" or a.archives]
+    centre = adresse_du_centre(a.base)
+    for n, x in enumerate(listes, 1):
+        source = x.get("sourceLocale") or "fr"
+        langues = [source] + [l["locale"] for l in x.get("locales") or []
+                              if l["locale"] != source and l.get("coverageStatus") == "EXISTS" and l.get("status") not in (None, "ARCHIVED")]
+        for langue in langues:
+            en_place = None
+            for vue in ("current", "working"):
+                p = {"view": vue}
+                if langue != source: p["locale"] = langue
+                try: art = api("GET", f"/articles/{x['id']}", params=p)
+                except ApiError as e:
+                    echecs.append(f"{x['title']} ({langue}) : {e.status}"); break
+                if langue != source and art.get("servedLocale") != langue:
+                    echecs.append(f"{x['title']} : la version {langue} n'a pas été servie"); break
+                texte = (art.get("title"), art.get("description"), art.get("content"))
+                if vue == "working" and texte == en_place: continue      # pas de brouillon différent au-dessus
+                version = "publiee" if vue == "current" and art.get("status") == "PUBLISHED" else "brouillon"
+                en_place = texte
+                md, _ = tiptap2md.convertir(art.get("content"))
+                nom = f"articles/{x['id'][:8]}-{langue}-{version}.md"
+                (dest / nom).write_text(md, encoding="utf-8")
+                en_ligne = version == "publiee" and "HELP_CENTER" in (art.get("channels") or [])
+                lignes.append({"id": x["id"], "titre": art["title"], "description": art.get("description"), "langue": langue,
+                               "langue_source": source, "version": version, "statut": art.get("status"), "fichier": nom,
+                               "section": (x.get("section") or {}).get("name"), "parent": art.get("parentId"),
+                               "canaux": [CANAUX_NOMS.get(c, c) for c in art.get("channels") or []],
+                               "cree": art.get("createdAt"), "modifie": art.get("updatedAt"), "publie": art.get("publishedAt"),
+                               "verification": art.get("verificationStatus"), "expire": art.get("verificationExpiresAt"),
+                               "votes_utile": art.get("helpfulCount"), "votes_pas_utile": art.get("notHelpfulCount"),
+                               "etiquettes": art.get("tags") or [], "mots": art.get("wordCount"),
+                               "adresse": centre.format(langue=langue, id=x["id"]) if centre and en_ligne else None})
+        if n % 25 == 0: print(f"  {n} articles sur {len(listes)}", file=sys.stderr)
+    (dest / "index.json").write_text(json.dumps({"base": {"id": a.base, "nom": nom_base(a.base)}, "date": datetime.now().isoformat(timespec="seconds"),
+        "articles_dans_la_base": len(listes), "versions": lignes, "echecs": echecs}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Copie de « {nom_base(a.base)} » dans {dest} : {len({l['id'] for l in lignes})} articles sur {len(listes)}, "
+          f"{len(lignes)} versions, langues : {', '.join(sorted({l['langue'] for l in lignes})) or 'aucune'}.")
+    if echecs: raise Echec(f"{len(echecs)} version(s) non copiée(s), l'analyse serait incomplète :\n" + "\n".join("  " + e for e in echecs[:20]))
+
+
+def adresse_du_centre(base_id):
+    """Modèle d'adresse publique des articles de la base (None sans centre d'aide publié, ou sans droit de le lire)."""
+    try:
+        for c in api("GET", "/admin/help-centers"):
+            if c.get("baseId") == base_id and c.get("status") == "PUBLISHED" and c.get("subdomain"):
+                return "https://app.mindsay.io/{langue}/" + c["subdomain"] + "/article-{id}"
+    except ApiError: pass
+    return None
 
 
 # ---------- commandes d'écriture ----------
@@ -752,6 +813,9 @@ def construire_parseur():
     r = cmd("read", cmd_read, "lire un article (version de travail par défaut)")
     r.add_argument("article"); r.add_argument("--format", choices=["md", "json", "info"], default="info")
     r.add_argument("--out"); r.add_argument("--publiee", action="store_true", help="lire la version publiée")
+
+    ex = cmd("export", cmd_export, "copier toute la base dans un dossier local, pour l'analyser")
+    ex.add_argument("--out", required=True); ex.add_argument("--archives", action="store_true", help="inclure les articles archivés")
 
     c = cmd("create", cmd_create, "créer un brouillon depuis un fichier markdown")
     c.add_argument("--title", required=True); c.add_argument("--section", required=True, help="nom ou identifiant")

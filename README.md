@@ -18,6 +18,10 @@ flowchart LR
     monter --> soigner[Soigner le design]
     soigner --> controler[Contrôler]
     controler --> enligne([Centre d'aide<br/>en ligne])
+    demandes([Les demandes<br/>de vos clients]) --> manques[Trouver les<br/>articles manquants]
+    manques --> ecrire
+    base <--> menage[Faire le ménage]
+    base <--> changement[Répercuter<br/>un changement]
 ```
 
 ## Installer
@@ -59,6 +63,14 @@ Vous n'avez pas à retenir ces noms : Claude choisit le skill d'après votre dem
 | [mindsay-article-writer](skills/mindsay-article-writer/SKILL.md) | Un article clair, bien composé, avec les bons blocs | « Écris un article pour changer d'adresse de livraison » |
 | [mindsay-knowledge-base](skills/mindsay-knowledge-base/SKILL.md) | Vos articles lus, corrigés, rangés et publiés | « Remplace 48 heures par 72 heures dans l'article Livraison » |
 | [mindsay-external-source](skills/mindsay-external-source/SKILL.md) | Les pages utiles de votre site, propres et à jour | « Synchronise les pages Livraison de notre site » |
+
+### Garder la base juste
+
+| Skill | Ce que vous obtenez | Demandez par exemple |
+| --- | --- | --- |
+| [mindsay-knowledge-audit](skills/mindsay-knowledge-audit/SKILL.md) | La liste des articles périmés, en double ou contradictoires, avec la phrase qui le prouve | « Fais le ménage dans notre base » |
+| [mindsay-knowledge-gaps](skills/mindsay-knowledge-gaps/SKILL.md) | Les articles à écrire en premier, d'après les demandes de vos clients | « Voici un export de tickets : quels articles nous manquent ? » |
+| [mindsay-change-rollout](skills/mindsay-change-rollout/SKILL.md) | Une information mise à jour partout, avec l'avant et l'après de chaque phrase | « Le délai de retour passe de 30 à 45 jours » |
 
 ### Créer le centre d'aide
 

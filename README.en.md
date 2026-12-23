@@ -51,6 +51,7 @@ To install by hand, copy **every** folder in `skills/` to `~/.claude/skills/`: s
 - **Drafts first.** Nothing goes live without your approval.
 - **Backups.** An article is saved before it is edited or deleted.
 - **Your key stays on your computer**, in its own file. Limit its permissions.
+- **Try the new skills on a test base first**: `mindsay-knowledge-audit`, `mindsay-knowledge-gaps` and `mindsay-change-rollout` are recent.
 - **Always review** content before publishing it: AI can make mistakes.
 
 The skills and the [Mindsay documentation](https://app.mindsay.io/fr/docs) are written in French. Claude follows them in whichever language you use.

@@ -113,6 +113,7 @@ Relisez toujours un contenu avant de le publier : une IA peut se tromper.
 
 - Les skills sont rédigés en français. Claude les suit aussi quand vous lui parlez dans une autre langue.
 - La traduction d'une base et l'import de fichiers PDF ou Word n'ont pas encore de skill dédié.
+- Les trois skills de « Garder la base juste » sont nouveaux. Essayez-les d'abord sur une base de test.
 - Le Studio évolue : en cas de doute, la documentation Mindsay l'emporte.
 
 ## Documentation
